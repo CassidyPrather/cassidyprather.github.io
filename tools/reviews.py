@@ -14,8 +14,9 @@ Three sources, three ways in:
 ``steam``
     The profile's ``/recommended/`` pages for the list of games, then each
     review's own page, which is the only place Steam prints the minute a
-    review was posted and the hours played at the time. Requested with a UTC
-    timezone cookie so the times it prints are UTC.
+    review was posted and the hours played at the time. Requested with a
+    timezone cookie for India, whose clocks never change, so the times it
+    prints are at one fixed offset (see ``STEAM_HEADERS``).
 ``goodreads``
     Counted, not read. The posts were pulled from the shelf's RSS feed until
     Goodreads took its feeds down (every one has answered 404 since November
@@ -57,7 +58,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -388,11 +389,15 @@ def _text(markup: str) -> str:
 
 STEAM = "https://steamcommunity.com"
 STEAM_HEADERS = {
-    # Steam prints every time in the reader's zone, taken from this cookie.
-    # UTC means the times it prints need no guessing about.
-    "Cookie": "timezoneOffset=0,0; Steam_Language=english",
+    # Steam prints every time in the reader's zone, which it picks from this
+    # cookie's offset in seconds -- as a zone with its own daylight saving,
+    # not a fixed offset: 0 prints a June review an hour later than UTC, as
+    # London's summer time would. +5:30 is India, which has had none since
+    # 1945, so every time Steam prints is at STEAM_OFFSET whatever the date.
+    "Cookie": "timezoneOffset=19800,0; Steam_Language=english",
     "Accept-Language": "en-US,en;q=0.8",
 }
+STEAM_OFFSET = timezone(timedelta(hours=5, minutes=30))
 STEAM_STAMP = re.compile(
     r"(Posted|Updated):\s*([A-Z][a-z]{2})\w* (\d{1,2})(?:, (\d{4}))?"
     r" @ (\d{1,2}):(\d{2})([ap]m)",
@@ -422,6 +427,8 @@ MONTHS = {
 def _steam_stamp(match: re.Match[str], now: datetime) -> datetime:
     """Turn one of Steam's "Oct 19, 2018 @ 5:29am" stamps into a UTC time.
 
+    The stamp is at ``STEAM_OFFSET``, the zone ``STEAM_HEADERS`` asks for.
+
     Steam leaves the year off anything from the current one.
 
     :param match: A ``STEAM_STAMP`` match.
@@ -431,8 +438,13 @@ def _steam_stamp(match: re.Match[str], now: datetime) -> datetime:
     _, month, day, year, hour, minute, half = match.groups()
     hour_24 = int(hour) % 12 + (12 if half == "pm" else 0)
     stamp = datetime(
-        int(year or now.year), MONTHS[month], int(day), hour_24, int(minute), tzinfo=UTC
-    )
+        int(year or now.year),
+        MONTHS[month],
+        int(day),
+        hour_24,
+        int(minute),
+        tzinfo=STEAM_OFFSET,
+    ).astimezone(UTC)
     # A year-less stamp from late December, read in early January.
     if not year and stamp > now + timedelta(days=1):
         stamp = stamp.replace(year=stamp.year - 1)
