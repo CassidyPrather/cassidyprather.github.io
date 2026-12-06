@@ -399,6 +399,10 @@ STEAM_HEADERS = {
     "Accept-Language": "en-US,en;q=0.8",
 }
 STEAM_OFFSET = timezone(timedelta(hours=5, minutes=30))
+# Steam names whichever CDN is nearest the reader in an image's URL (Fastly
+# here, Akamai from a GitHub runner), the path being the same on every one.
+# One host keeps a pull from rewriting every post for where it ran.
+STEAM_CDN = re.compile(r"^https://shared\.[a-z]+\.steamstatic\.com/")
 STEAM_STAMP = re.compile(
     r"(Posted|Updated):\s*([A-Z][a-z]{2})\w* (\d{1,2})(?:, (\d{4}))?"
     r" @ (\d{1,2}):(\d{2})([ap]m)",
@@ -515,7 +519,12 @@ def pull_steam(account: dict[str, Any]) -> list[Review]:
                 body=clean_html(_inner(page, '<div id="ReviewText"', "div"), url),
                 # The ?t= cache-buster changes whenever the art does, which
                 # would rewrite the post for a change to Steam's CDN.
-                image=html.unescape(image.group(1)).split("?")[0] if image else "",
+                image=STEAM_CDN.sub(
+                    "https://shared.fastly.steamstatic.com/",
+                    html.unescape(image.group(1)).split("?")[0],
+                )
+                if image
+                else "",
                 image_width=460 if image else 0,
                 image_height=215 if image else 0,
                 fields={
