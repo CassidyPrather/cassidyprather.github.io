@@ -56,6 +56,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Generator
 
+    from pypdf import PdfReader
+
 _logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -202,7 +204,7 @@ def _coverage(source: list[str], extracted: list[str]) -> tuple[float, list[str]
     return matched / max(len(source), 1), missing
 
 
-def _fonts_ok(reader: object) -> list[str]:
+def _fonts_ok(reader: PdfReader) -> list[str]:
     """List every font that is not embedded or has no ToUnicode map.
 
     :param reader: A pypdf PdfReader.
@@ -210,7 +212,7 @@ def _fonts_ok(reader: object) -> list[str]:
     """
     problems = []
     seen = set()
-    for number, page in enumerate(reader.pages, 1):  # type: ignore[attr-defined]
+    for number, page in enumerate(reader.pages, 1):
         fonts = page.get("/Resources", {}).get("/Font", {})
         for ref in fonts.values():
             font = ref.get_object()
@@ -279,7 +281,7 @@ def cmd_check() -> int:
             _logger.log(level, "  not read back: %s", gap)
         failed |= coverage < MIN_COVERAGE
 
-    tagged = "/StructTreeRoot" in reader.trailer["/Root"]
+    tagged = "/StructTreeRoot" in reader.root_object
     _logger.info(
         "%d page(s), %s, %s",
         len(reader.pages),

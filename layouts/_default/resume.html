@@ -25,14 +25,14 @@
 {{- $pdf := .Resources.GetMatch site.Params.resume.pdf -}}
 <!doctype html>
 <html lang="{{ site.Language.Lang }}">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>{{ site.Params.author }} — Resume</title>
-	<meta name="author" content="{{ site.Params.author }}">
-	<meta name="description" content="{{ .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 }}">
-	<link rel="canonical" href="{{ .Permalink }}">
-	<link rel="icon" href="{{ "images/wirenook/link-charm.png" | relURL }}">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{{ site.Params.author }} — Resume</title>
+		<meta name="author" content="{{ site.Params.author }}">
+		<meta name="description" content="{{ .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 }}">
+		<link rel="canonical" href="{{ .Permalink }}">
+		<link rel="icon" href="{{ "images/wirenook/link-charm.png" | relURL }}">
 	<style>
 		@font-face {
 			font-family: "Atkinson Hyperlegible";
@@ -191,14 +191,14 @@
 			}
 		}
 	</style>
-</head>
-<body>
-	<nav class="resume-bar" aria-label="Resume links">
-		<a href="{{ site.Home.RelPermalink }}">← wirenook.net</a>
-		{{ with $pdf }}<a href="{{ .RelPermalink }}" download>Download PDF</a>{{ end }}
-	</nav>
-	<main class="resume">
-		{{ .Content }}
-	</main>
-</body>
+	</head>
+	<body>
+		<nav class="resume-bar" aria-label="Resume links">
+			<a href="{{ site.Home.RelPermalink }}">← wirenook.net</a>
+			{{ with $pdf }}<a href="{{ .RelPermalink }}" download>Download PDF</a>{{ end }}
+		</nav>
+		<main class="resume">
+			{{ .Content }}
+		</main>
+	</body>
 </html>

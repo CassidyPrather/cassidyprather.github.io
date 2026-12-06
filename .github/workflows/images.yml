@@ -59,5 +59,7 @@ jobs:
       # imported inside cmd_check, but ty still needs the stubs to see it.
       # --with pyoxipng likewise for tools/images.py's, which cmd_optimize
       # imports lazily so that `check` and `fix` keep working without it.
+      # --with pypdf likewise for tools/resume.py's, which only its PDF steps
+      # import.
       - name: Type check
-        run: uvx --with playwright --with pyoxipng ty@latest check tools
+        run: uvx --with playwright --with pyoxipng --with pypdf ty@latest check tools
