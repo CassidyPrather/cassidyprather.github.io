@@ -200,6 +200,49 @@ ALLOWED: tuple[tuple[str, str], ...] = (
             " leaves the element, and there is no scroll container to pan"
         ),
     ),
+    # The screensaver is a single full-screen scene, and .screensaver clips
+    # its decoration, which is sized off the screen on purpose.
+    (
+        "*/screensaver viewport div.aurora",
+        "the backdrop ring is 85vmax across and runs off the screen by design",
+    ),
+    (
+        "*/screensaver viewport div.perspective-grid",
+        (
+            "the floor grid reaches a quarter past each side, so that its"
+            " perspective still meets the edges of the screen"
+        ),
+    ),
+    (
+        "*/screensaver viewport path",
+        (
+            "the contour lines are drawn from x -80 to 1520 across a 1440-wide"
+            " viewBox, so none of them ends in view"
+        ),
+    ),
+    (
+        "*/screensaver viewport span.blob.*",
+        "the glow blobs are sized in vmax and drift past the edges by design",
+    ),
+    (
+        "*/screensaver self div.blobs",
+        "container of the drifting glow blobs",
+    ),
+    (
+        "*/screensaver viewport div.ticker-*",
+        (
+            "the ticker is a marquee: two copies of its text side by side,"
+            " scrolled by half; .ticker clips it"
+        ),
+    ),
+    (
+        "*/screensaver viewport span",
+        "a ticker item, inside the marquee .ticker clips",
+    ),
+    (
+        "*/screensaver viewport i",
+        "a ticker separator, inside the marquee .ticker clips",
+    ),
     # Keep this last: `*` spans the whole key, so it would otherwise swallow the
     # entry above -- and any future index-window finding on any other page.
     (

@@ -22,6 +22,11 @@
 			Space Mono from Google Fonts, and this site requests nothing from
 			anyone else, so the faces are served from fonts/ beside this file
 			under their own OFL notices.
+			And one fix, for screens under 320px (a folding phone's cover
+			display): the original held the page at a minimum of 320px wide,
+			which clipped the right of it there, clock buttons and all, so
+			that minimum is gone and the clock and its buttons wrap onto two
+			lines when they no longer fit on one.
 		-->
 
 		<style>
@@ -84,7 +89,6 @@
 			html,
 			body {
 				width: 100%;
-				min-width: 320px;
 				height: 100%;
 				margin: 0;
 				overflow: hidden;
@@ -377,6 +381,8 @@
 				bottom: clamp(18px, 3vw, 40px);
 				left: clamp(20px, 4vw, 60px);
 				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
 				align-items: flex-end;
 				justify-content: space-between;
 			}
