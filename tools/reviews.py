@@ -17,10 +17,13 @@ Three sources, three ways in:
     review was posted and the hours played at the time. Requested with a UTC
     timezone cookie so the times it prints are UTC.
 ``goodreads``
-    The shelf's RSS feed, which carries the review HTML, the rating and the
-    dates. Goodreads hides review pages behind a sign-in, and the feed drops
-    spoiler-tagged passages, leaving the words ``[spoilers removed]`` where
-    one was; each becomes a link to the review where the passage still is.
+    Counted, not read. The posts were pulled from the shelf's RSS feed until
+    Goodreads took its feeds down (every one has answered 404 since November
+    2026) and put review pages and lists behind a sign-in. The profile page
+    still prints how many reviews there are, so ``check`` compares that with
+    the posts here, and ``pull`` leaves them alone. A new review is added by
+    hand, after the others' pattern. The RSS puller is in this file's history
+    (before the commit that made it count) should the feed come back.
 ``vndb``
     The user's review list and each review's page, then one call to the VNDB
     API for the novels' titles, covers and release dates.
@@ -53,12 +56,8 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-
-# Only ever fed the Goodreads feed this script asked for.
-import xml.etree.ElementTree as ET  # ruff: ignore[suspicious-xml-etree-import]
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
-from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -522,79 +521,22 @@ def pull_steam(account: dict[str, Any]) -> list[Review]:
 # -------------------------------------------------------------- Goodreads
 
 GOODREADS = "https://www.goodreads.com"
-# Goodreads' own words for each star count, which its review pages print in
-# place of the number.
-GOODREADS_RATINGS = {
-    1: "did not like it",
-    2: "it was ok",
-    3: "liked it",
-    4: "really liked it",
-    5: "it was amazing",
-}
+# The link in the profile's stats box: <a href="...&view=reviews">62 reviews</a>
+GOODREADS_COUNT = re.compile(r'view=reviews">\s*([\d,]+)\s+reviews?\s*</a>')
 
 
-def pull_goodreads(account: dict[str, Any]) -> list[Review]:
-    """Read every review on a Goodreads account.
+def count_goodreads(account: dict[str, Any]) -> int:
+    """Read how many reviews a Goodreads account has, off its public profile.
 
     :param account: The ``[goodreads]`` table from the config.
-    :return: The reviews, in no particular order.
+    :return: The count Goodreads prints.
+    :raises ValueError: When the profile page has no count where it used to.
     """
-    items: list[ET.Element] = []
-    for page in range(1, 1000):
-        feed = fetch(
-            f"{GOODREADS}/review/list_rss/{account['id']}?shelf=%23ALL%23&page={page}"
-        )
-        found = ET.fromstring(feed).findall("./channel/item")  # ruff: ignore[suspicious-xml-element-tree-usage]
-        if not found:
-            break
-        items.extend(found)
-        time.sleep(POLITE_DELAY_S)
-
-    reviews = []
-    for item in items:
-        body = (item.findtext("user_review") or "").strip()
-        if not body:
-            # Shelved, maybe rated, never reviewed. Nothing to post.
-            continue
-        guid = item.findtext("guid") or ""
-        key = re.search(r"/review/show/(\d+)", guid)
-        if not key:
-            msg = f"goodreads: no review id in {guid!r}"
-            raise ValueError(msg)
-        url = f"{GOODREADS}/review/show/{key.group(1)}"
-        book = item.findtext("book_id") or ""
-        rating = int(item.findtext("user_rating") or 0)
-        read_at = (item.findtext("user_read_at") or "").strip()
-        published = (item.findtext("book_published") or "").strip()
-        link = html.escape(url)
-        spoiler = f'<a class="review-spoiler-link" href="{link}">(view spoiler)</a>'
-        body = clean_html(body, url).replace("[spoilers removed]", spoiler)
-        reviews.append(
-            Review(
-                site="goodreads",
-                key=key.group(1),
-                title=(item.findtext("title") or "").strip(),
-                # When the book went onto the "read" shelf, which is when a
-                # review gets written. The feed has no date for the review
-                # itself, and user_date_created is when the book was first
-                # shelved at all -- often to-read, months or years earlier.
-                date=parsedate_to_datetime(item.findtext("user_date_added") or ""),
-                url=url,
-                item_url=f"{GOODREADS}/book/show/{book}",
-                body=body,
-                image=(item.findtext("book_large_image_url") or "").strip(),
-                fields={
-                    "rating": rating,
-                    "rating_text": GOODREADS_RATINGS.get(rating, ""),
-                    "author": (item.findtext("author_name") or "").strip(),
-                    "published": int(published) if published.isdigit() else None,
-                    "read": parsedate_to_datetime(read_at).date().isoformat()
-                    if read_at
-                    else None,
-                },
-            ),
-        )
-    return reviews
+    match = GOODREADS_COUNT.search(fetch(account["profile"]))
+    if not match:
+        msg = "goodreads: no review count on the profile page; its markup has changed"
+        raise ValueError(msg)
+    return int(match.group(1).replace(",", ""))
 
 
 # ------------------------------------------------------------------- VNDB
@@ -715,8 +657,12 @@ def _vndb_novels(ids: list[str]) -> dict[str, dict[str, Any]]:
 
 PULLERS: dict[str, Callable[[dict[str, Any]], list[Review]]] = {
     "steam": pull_steam,
-    "goodreads": pull_goodreads,
     "vndb": pull_vndb,
+}
+# Sites whose reviews can no longer be read, only counted: ``pull`` skips them
+# and ``check`` compares the count with the posts already here.
+COUNTERS: dict[str, Callable[[dict[str, Any]], int]] = {
+    "goodreads": count_goodreads,
 }
 
 
@@ -884,6 +830,8 @@ def _gather(sites: list[str]) -> dict[str, tuple[dict[Path, str], Drift]]:
     config, zone = _load_config()
     results = {}
     for site in sites:
+        if site in COUNTERS:
+            continue
         _logger.info("%s: fetching", site)
         reviews = PULLERS[site](config[site])
         files = plan(site, reviews, zone, config[site])
@@ -906,6 +854,12 @@ def cmd_pull(sites: list[str]) -> int:
     :param sites: Which sites to pull.
     :return: Process exit code.
     """
+    for site in sites:
+        if site in COUNTERS:
+            _logger.info(
+                "%s: can only be counted, not pulled; its posts are left as they are",
+                site,
+            )
     for site, (files, drift) in _gather(sites).items():
         for path in drift.added + drift.changed:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -938,11 +892,32 @@ def cmd_check(sites: list[str], *, github: bool, strict: bool) -> int:
     :return: Process exit code.
     """
     results = _gather(sites)
-    rows = []
+    config, _ = _load_config()
+    rows: list[tuple[str, int, int | str, int | str, int | str]] = []
     behind = 0
+    for site in sites:
+        if site not in COUNTERS:
+            continue
+        at_source = COUNTERS[site](config[site])
+        here = len(owned(site))
+        new, gone = max(at_source - here, 0), max(here - at_source, 0)
+        behind += new + gone
+        rows.append((site, at_source, new, "?", gone))
+        _logger.info(
+            "%s: %d at the source, %d here (counted; reviews can't be read)",
+            site,
+            at_source,
+            here,
+        )
     for site, (files, drift) in results.items():
         behind += len(drift)
-        rows.append((site, len(files), drift))
+        rows.append((
+            site,
+            len(files),
+            len(drift.added),
+            len(drift.changed),
+            len(drift.removed),
+        ))
         _logger.info(
             "%s: %d new, %d changed, %d gone",
             site,
@@ -960,6 +935,7 @@ def cmd_check(sites: list[str], *, github: bool, strict: bool) -> int:
     verdict = (
         f"{behind} review post(s) behind;"
         " run `python tools/reviews.py pull` and commit the result"
+        " (a counted site's new posts are written by hand)"
         if behind
         else "every review post is up to date"
     )
@@ -975,9 +951,8 @@ def cmd_check(sites: list[str], *, github: bool, strict: bool) -> int:
                 "| Site | At source | New | Changed | Gone |",
                 "| --- | ---: | ---: | ---: | ---: |",
                 *(
-                    f"| {site} | {total} | {len(d.added)} | {len(d.changed)}"
-                    f" | {len(d.removed)} |"
-                    for site, total, d in rows
+                    f"| {site} | {total} | {new} | {changed} | {gone} |"
+                    for site, total, new, changed, gone in rows
                 ),
                 "",
                 verdict,
@@ -1043,7 +1018,7 @@ def main() -> int:
         if args.command == "pull":
             return cmd_pull(sites)
         return cmd_check(sites, github=args.github, strict=args.strict)
-    except (urllib.error.URLError, ValueError, ET.ParseError) as error:
+    except (urllib.error.URLError, ValueError) as error:
         _logger.error("%s", error)
         return 2
 
