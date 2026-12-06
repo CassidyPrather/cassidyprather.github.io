@@ -141,7 +141,7 @@ enableGitInfo = true
   # a number written here stays findable after it is taken back out.
   [params.contact]
     email = "cassidy@wirenook.net"
-    phone = ""
+    phone = "(503) 551-0252"
 
   [params.resume]
     # The PDF tools/resume.py prints from /resume/, written next to
