@@ -45,6 +45,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import difflib
 import html
 import json
 import logging
@@ -944,6 +945,24 @@ def cmd_check(sites: list[str], *, github: bool, strict: bool) -> int:
         ):
             for path in paths:
                 _logger.info("  %s %s", label, _rel(path))
+        if drift.changed:
+            # What changed in one of them, so a run says why as well as how
+            # many: a pull that differs only here is a site printing it anew.
+            path = drift.changed[0]
+            _logger.info(
+                "%s",
+                "".join(
+                    list(
+                        difflib.unified_diff(
+                            path.read_text(encoding="utf-8").splitlines(keepends=True),
+                            files[path].splitlines(keepends=True),
+                            _rel(path),
+                            "at the source",
+                            n=0,
+                        )
+                    )[:40]
+                ).rstrip(),
+            )
     verdict = (
         f"{behind} review post(s) behind;"
         " run `python tools/reviews.py pull` and commit the result"
