@@ -34,6 +34,17 @@ python tools/reviews.py pull steam     # ...or just one site
 python tools/reviews.py check          # say what a pull would change; write nothing
 ```
 
+### Playlists
+
+<!-- TODO(Cassidy): a line on the playlists, if the README wants one. -->
+
+```sh
+python tools/playlists.py pull    # data/playlists.toml from YouTube into static/vrc/tv/
+python tools/playlists.py check   # what a deploy would change; write nothing
+```
+
+[`docs/vrc-tv.md`](./docs/vrc-tv.md)
+
 ### Wet and dry
 
 The site has two faces. **Wet** is everything. **Dry** is a portfolio: the home

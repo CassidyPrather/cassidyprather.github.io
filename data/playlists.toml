@@ -1,0 +1,35 @@
+# The YouTube playlists the theater in the wirenook.net world plays, and
+# /playlists/ links to.
+#
+# YouTube is the copy that matters: add, remove and reorder videos there.
+# tools/playlists.py reads each playlist as it is on YouTube at deploy time and
+# publishes it under /vrc/tv/ (the format is in docs/vrc-tv.md), and
+# .github/workflows/playlists.yml redeploys within the hour of a change. The
+# world reads /vrc/tv/playlists.json when it loads, so nothing here needs a
+# world upload -- except adding a playlist, or one growing past the number of
+# slots the world was built with.
+#
+# Each [[playlist]]:
+#   key    Its piece of the slot URLs, https://wirenook.net/vrc/tv/<key>/<n>/.
+#          Lowercase letters, digits and hyphens. The world bakes these URLs
+#          in when it is built, so a key never changes once the world is
+#          uploaded with it.
+#   label  What /playlists/ and the world call it.
+#   id     The playlist's id: the part after `list=` in its address. The
+#          playlist must be public or unlisted (a private one cannot be read
+#          without signing in).
+#
+# A playlist with an empty id is a placeholder, and is skipped everywhere.
+
+base = "https://wirenook.net/vrc/tv/"
+
+# TODO(Cassidy): one [[playlist]] per playlist: a key, a label and its id.
+[[playlist]]
+key = "one"
+label = ""
+id = ""
+
+[[playlist]]
+key = "two"
+label = ""
+id = ""

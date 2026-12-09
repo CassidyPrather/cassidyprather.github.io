@@ -1,5 +1,8 @@
 # Hugo build output
 /public/
+
+# The VRChat theater's playlists, written by tools/playlists.py at deploy time
+/static/vrc/tv/
 /resources/_gen/
 /.hugo_build.lock
 
