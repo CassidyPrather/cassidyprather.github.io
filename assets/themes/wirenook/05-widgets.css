@@ -17,7 +17,7 @@
 .link-card,
 .socials-panel,
 .archive-panel {
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
 }
 
@@ -81,7 +81,7 @@
 .social-button:hover,
 .social-button:focus-visible {
   transform: translateY(-1px);
-  background: var(--ice);
+  background: var(--panel-hot);
 }
 
 .social-button:focus-visible {
@@ -96,7 +96,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: var(--ink);
-  color: #e8f9ff;
+  color: var(--panel-strong);
   padding: 0.25rem 0.55rem;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -120,11 +120,11 @@
   flex: 0 0 auto;
   width: 1.6rem;
   height: 1.6rem;
-  color: var(--violet);
+  color: var(--accent);
 }
 
 .social-button[data-copy].is-copied {
-  background: var(--pink);
+  background: var(--panel-pop);
 }
 
 .intro-panel {
@@ -151,7 +151,7 @@
 }
 
 .link-card span {
-  color: rgba(39, 20, 82, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .link-card a {
@@ -215,7 +215,7 @@
   margin: 0;
   font-size: 0.78rem;
   text-align: center;
-  color: rgba(39, 20, 82, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .right-stack {
@@ -229,8 +229,8 @@
 .death-clock,
 .feature-object {
   position: relative;
-  border: 2px solid rgba(232, 246, 255, 0.75);
-  background: rgba(216, 247, 255, 0.24);
+  border: 2px solid var(--glass-line);
+  background: var(--glass);
   padding: 1rem;
 }
 
@@ -346,7 +346,7 @@
   font-size: 0.82rem;
   font-family: Atkinson-Italic, arial, sans-serif;
   font-style: italic;
-  color: rgba(39, 20, 82, 0.8);
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 /* The bonus round: past the estimate the heartbeat settles into a steady
@@ -394,7 +394,7 @@
   width: min(12rem, 96cqi);
   aspect-ratio: 1;
   margin: 1rem auto;
-  border: 1px dashed rgba(39, 20, 82, 0.4);
+  border: 1px dashed color-mix(in srgb, var(--ink) 40%, transparent);
   border-radius: 50%;
 }
 
@@ -440,9 +440,9 @@
   display: block;
   min-height: 2.7rem;
   padding: 0 1.4rem;
-  border: 2px solid var(--violet);
+  border: 2px solid var(--accent);
   border-radius: 999px;
-  background: var(--ice);
+  background: var(--panel-hot);
   color: var(--ink);
   font: inherit;
   font-weight: 700;
@@ -481,7 +481,7 @@
    letting a:hover reach only the anchors keeps all three in step. */
 .spin-button:hover,
 .spin-button:focus-visible {
-  background: var(--pink);
+  background: var(--panel-pop);
   color: var(--link-hover);
 }
 
@@ -544,21 +544,56 @@
   padding: 0.75rem 0;
   text-align: center;
   font-size: 0.82rem;
-  border-top: 1px solid rgba(231, 252, 255, 0.45);
+  border-top: 1px solid var(--footer-line);
   /* The only text on the site that sits straight on the page gradient rather
      than on a panel. At 0.7 it managed 3.5:1 over the gradient's dark stop;
      0.9 clears 4.5:1 across the whole sweep and still reads as muted. */
-  color: rgba(39, 20, 82, 0.9);
+  color: color-mix(in srgb, var(--ink) 90%, transparent);
   /* Same reason the accents are re-pointed: against mid-blue, the panel-tuned
      magenta drops to 2.6:1. These are the darkest members of the same family
      that clear 4.5:1 on every stop of the gradient. */
-  --link-hover: #50006b;
-  --link-active: #2e0a5e;
+  --link-hover: var(--footer-hover);
+  --link-active: var(--footer-active);
 }
 
-.site-footer a {
+.site-footer a,
+.scheme-switch {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+/* The day/night switch (layouts/partials/site-footer.html): a button, since
+   it goes nowhere, dressed as one more link in the row. It carries both
+   labels and shows the one for the scheme it would switch to. Without script
+   nothing sets data-scheme on <html> and nothing could act on a press, so
+   the switch and its separator are not there at all. */
+.scheme-switch {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+
+.scheme-switch:hover {
+  color: var(--link-hover);
+}
+
+.scheme-switch:active {
+  color: var(--link-active);
+}
+
+.scheme-switch:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+html:not([data-scheme]) .scheme-switch-wrap,
+html[data-scheme="night"] .scheme-label-night,
+html:not([data-scheme="night"]) .scheme-label-day {
+  display: none;
 }
 
 /* The dry home page (layouts/partials/home/portfolio.html): the resume's
@@ -575,7 +610,7 @@
 .portfolio-panel,
 .game-panel,
 .contact-panel {
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   padding: clamp(1rem, 2vw, 1.4rem);
   min-width: 0;

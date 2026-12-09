@@ -1,0 +1,20 @@
+{{- /* Settles day or night before anything paints, so a reader in night
+    never sees the day sky flash past first.
+
+    The reader's own choice, if they made one with the switch in the footer
+    (layouts/partials/site-footer.html), is in localStorage; without one, the
+    page follows prefers-color-scheme. The answer goes on <html> as
+    data-scheme, which the night block in
+    assets/themes/wirenook/01-tokens.css keys off. assets/script.js owns the
+    switch, and keeps a page without a stored choice in step with the system
+    if it changes while the page is open. */ -}}
+<script>
+(() => {
+	let scheme = null;
+	try { scheme = localStorage.getItem("wirenook-scheme"); } catch {}
+	if (scheme !== "day" && scheme !== "night") {
+		scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+	}
+	document.documentElement.dataset.scheme = scheme;
+})();
+</script>

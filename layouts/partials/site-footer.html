@@ -1,6 +1,8 @@
+{{/* The day/night switch names the scheme it switches to, and is only
+     there when script is: layouts/partials/scheme/head.html. */}}
 <footer class="site-footer">
 	<p>
-		<a href="{{ "licenses/" | relURL }}">Licenses</a> | <a href="{{ "style/" | relURL }}">Press kit</a> | ✨ <a href="https://vgel.me/fiction/gas-town/">thanks {{ partial "mode/only.html" (dict "page" . "mode" "wet" "content" "claube") }}{{ partial "mode/only.html" (dict "page" . "mode" "dry" "content" "claude") }}</a>
+		<a href="{{ "licenses/" | relURL }}">Licenses</a> | <a href="{{ "style/" | relURL }}">Press kit</a> | <span class="scheme-switch-wrap"><button class="scheme-switch" type="button" data-scheme-switch><span class="scheme-label-night">Night</span><span class="scheme-label-day">Day</span></button> | </span>✨ <a href="https://vgel.me/fiction/gas-town/">thanks {{ partial "mode/only.html" (dict "page" . "mode" "wet" "content" "claube") }}{{ partial "mode/only.html" (dict "page" . "mode" "dry" "content" "claude") }}</a>
 	</p>
 </footer>
 

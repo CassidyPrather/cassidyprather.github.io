@@ -38,11 +38,11 @@
 .search-status {
   margin: 0;
   font-size: 0.88rem;
-  color: rgba(39, 20, 82, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .blog-entry {
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   padding: clamp(1rem, 2vw, 1.4rem);
 }
@@ -83,13 +83,13 @@
   align-items: center;
   gap: 0.35rem 0.55rem;
   font-size: 0.82rem;
-  color: rgba(39, 20, 82, 0.72);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .entry-meta {
   margin: 0.85rem 0 0;
   padding-top: 0.55rem;
-  border-top: 1px dashed rgba(39, 20, 82, 0.25);
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
 /* A standalone control rather than a link inside a sentence, so it doesn't get
@@ -239,7 +239,7 @@
 .blog-highlights {
   position: sticky;
   top: clamp(0.75rem, 2vw, 1.5rem);
-  border: 2px solid rgba(232, 246, 255, 0.75);
+  border: 2px solid var(--glass-line);
   background: var(--panel);
   padding: 1rem;
 }
@@ -260,13 +260,13 @@
 .highlight-date {
   display: block;
   font-size: 0.78rem;
-  color: rgba(39, 20, 82, 0.65);
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
 }
 
 .highlight-empty {
   margin: 0;
   font-size: 0.88rem;
-  color: rgba(39, 20, 82, 0.65);
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
 }
 
 .post-meta {
@@ -293,7 +293,7 @@
    faint ink the feed cards divide their meta row with. */
 .post-play {
   padding-left: 0.55rem;
-  border-left: 1px dashed rgba(39, 20, 82, 0.25);
+  border-left: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
   white-space: nowrap;
 }
 
@@ -348,7 +348,7 @@
 }
 
 .post-body {
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   padding: clamp(1rem, 2vw, 1.4rem);
   line-height: 1.55;
@@ -771,11 +771,11 @@
 .review-star {
   width: 1.15em;
   height: 1.15em;
-  color: rgba(39, 20, 82, 0.25);
+  color: color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
 .review-star.is-on {
-  color: var(--violet);
+  color: var(--accent);
 }
 
 .review-flag {
@@ -816,7 +816,7 @@
 /* The review's own page: the head and the review are one panel, and the links
    out sit under it. */
 .review-single .review-head {
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   margin-bottom: 0;
   padding: clamp(1rem, 2vw, 1.4rem);

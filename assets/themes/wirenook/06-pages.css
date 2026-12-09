@@ -28,7 +28,7 @@
 }
 
 .archive-intro {
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   padding: clamp(1rem, 2vw, 1.4rem);
   margin-bottom: 1rem;
@@ -51,7 +51,7 @@
 }
 
 .license-entry {
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   padding: clamp(1rem, 2vw, 1.4rem);
 }
@@ -140,12 +140,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  color: rgba(39, 20, 82, 0.65);
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
   font-size: 0.88rem;
 }
 
 .license-files code {
-  background: rgba(255, 255, 255, 0.4);
+  background: color-mix(in srgb, var(--paper) 40%, transparent);
   padding: 0.1em 0.35em;
   border-radius: 3px;
   /* Paths like fonts/AtkinsonHyperlegible-BoldItalic.ttf are one long token
@@ -155,7 +155,7 @@
 
 .license-callout {
   margin-top: 1.4rem;
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   padding: clamp(1rem, 2vw, 1.4rem);
   line-height: 1.55;
@@ -174,7 +174,7 @@
   max-width: 60ch;
   margin: 0 auto 1.2rem;
   padding: clamp(0.85rem, 1.7vw, 1.2rem);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
   line-height: 1.55;
 }
@@ -196,7 +196,7 @@
   width: 100%;
   height: min(80vh, 50rem);
   min-height: 32rem;
-  border: 1px solid rgba(232, 246, 255, 0.55);
+  border: 1px solid var(--glass-line);
   background: var(--ice);
   color-scheme: light;
 }

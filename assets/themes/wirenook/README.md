@@ -70,6 +70,20 @@ cloud parallax reads a `--scrolly` counter off `<html>`, `.tick-rulers` is a
 `<canvas>` something has to draw into, and the webring spinner and death
 clock are driven entirely from script. See `assets/script.js` in this repo.
 
+## Night
+
+`01-tokens.css` holds a second set of values under
+`:root[data-scheme="night"]`: the press kit's night stage, a navy sky with
+lavender line work and gold stars. Every colour the other files paint with
+that has to change by night is a token there, so a rule elsewhere names
+`--panel` or `--window-bg` rather than a colour.
+
+Nothing in the theme sets the attribute. A host page that wants night puts
+`data-scheme="night"` on `<html>` before first paint; this repo does it from
+`layouts/partials/scheme/head.html` (a stored choice, else
+`prefers-color-scheme`), and `assets/script.js` runs the switch in the footer.
+Without the attribute the theme is day, as it always was.
+
 ## Sub-themes
 
 `../wirenook-vrchat/` and `../fake-news/` layer over this one. A sub-theme

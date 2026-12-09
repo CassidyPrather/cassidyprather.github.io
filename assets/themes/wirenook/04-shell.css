@@ -58,7 +58,7 @@
      worst for the even-numbered rails, which right-align their text straight
      onto that end. It still travels violet -> blue, just dark enough the
      whole way that --ice stays above 4.5:1. */
-  background: linear-gradient(100deg, rgba(62, 69, 196, 0.86), rgba(34, 88, 180, 0.85));
+  background: var(--rail-bg);
   color: var(--ice);
   /* Light-on-dark surface: the page-wide accents are dark and would vanish
      here, so the rail is where the yellow hover still belongs — it reads at
@@ -79,7 +79,7 @@
 .rail-link:hover,
 .rail-link:focus-visible {
   transform: translateX(0.35rem);
-  background: linear-gradient(100deg, rgba(89, 49, 184, 0.92), rgba(40, 86, 192, 0.9));
+  background: var(--rail-bg-hot);
 }
 
 /* Focus-only. The old rule handed the same --pink outline to :hover, where
@@ -108,10 +108,8 @@
 .index-window {
   min-height: 39rem;
   border: 5px double var(--line);
-  background:
-    repeating-linear-gradient(172deg, rgba(84, 80, 188, 0.2) 0 7px, rgba(111, 244, 255, 0.24) 8px 13px),
-    linear-gradient(160deg, rgba(78, 171, 216, 0.72), rgba(191, 171, 255, 0.74));
-  box-shadow: inset 0 0 4rem rgba(215, 251, 255, 0.18), 0 1.2rem 3.4rem var(--shadow);
+  background: var(--window-bg);
+  box-shadow: inset 0 0 4rem var(--window-glow), 0 1.2rem 3.4rem var(--shadow);
   padding: clamp(1rem, 2vw, 1.5rem);
 }
 

@@ -3,14 +3,14 @@
 }
 
 html {
-  background: linear-gradient(155deg, #65b8e6 0%, #519ed5 48%, #8abbe9 100%);
+  background: var(--page-bg);
 }
 
 body {
   min-height: 100vh;
   margin: 0;
   color: var(--ink);
-  background: linear-gradient(155deg, #65b8e6 0%, #519ed5 48%, #8abbe9 100%);
+  background: var(--page-bg);
   overflow-x: hidden;
 }
 

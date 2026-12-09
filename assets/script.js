@@ -5,6 +5,54 @@ document
   .querySelectorAll(`template[data-mode-only="${document.documentElement.dataset.mode}"]`)
   .forEach((template) => template.replaceWith(template.content));
 
+// Day and night. layouts/partials/scheme/head.html has already put the
+// scheme on <html> before first paint; this is the switch in the footer, and
+// the page keeping up with the system while it is open. A reader's choice is
+// remembered until it agrees with the system again, at which point it is
+// forgotten, so switching back is the same as never having switched.
+{
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const systemScheme = () => (system.matches ? "night" : "day");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const dayColor = themeColor?.content;
+
+  const apply = (scheme) => {
+    root.dataset.scheme = scheme;
+    // Read off the tokens rather than repeated here: --sky is the colour the
+    // page paints behind everything, by day and by night.
+    if (themeColor) {
+      themeColor.content = scheme === "night" ? getComputedStyle(root).getPropertyValue("--sky").trim() : dayColor;
+    }
+    dispatchEvent(new Event("wirenook-scheme"));
+  };
+
+  const stored = () => {
+    try {
+      return localStorage.getItem("wirenook-scheme");
+    } catch {
+      return null;
+    }
+  };
+
+  if (root.dataset.scheme === "night") apply("night");
+
+  system.addEventListener("change", () => {
+    if (stored() !== "day" && stored() !== "night") apply(systemScheme());
+  });
+
+  document.querySelectorAll("[data-scheme-switch]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = root.dataset.scheme === "night" ? "day" : "night";
+      try {
+        if (next === systemScheme()) localStorage.removeItem("wirenook-scheme");
+        else localStorage.setItem("wirenook-scheme", next);
+      } catch {}
+      apply(next);
+    });
+  });
+}
+
 const spinner = document.querySelector("[data-spinner]");
 const spinButton = document.querySelector("[data-spin-button]");
 
@@ -170,12 +218,16 @@ const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 if (rulerCanvas) {
   const ctx = rulerCanvas.getContext("2d");
-  const rootStyle = getComputedStyle(document.documentElement);
-  const paint = {
-    tick: rootStyle.getPropertyValue("--ice").trim() || "#d7fbff",
-    cursor: rootStyle.getPropertyValue("--magenta").trim() || "#ff00e6",
-    bracket: rootStyle.getPropertyValue("--banana").trim() || "#fff9b1",
+  // The colours are tokens (01-tokens.css), read again whenever the reader
+  // switches between day and night; see the scheme switch below.
+  const paint = {};
+  const readPaint = () => {
+    const rootStyle = getComputedStyle(document.documentElement);
+    paint.tick = rootStyle.getPropertyValue("--ruler-tick").trim() || "#d7fbff";
+    paint.cursor = rootStyle.getPropertyValue("--ruler-cursor").trim() || "#ff00e6";
+    paint.bracket = rootStyle.getPropertyValue("--ruler-bracket").trim() || "#fff9b1";
   };
+  readPaint();
 
   const SPACING = 8; // px between minor ticks
   const LEN = [6, 10, 16]; // tick length: minor / every 5th / every 10th
@@ -376,6 +428,10 @@ if (rulerCanvas) {
   cur.y = tgt.y = mouse.y = document.documentElement.clientHeight / 2;
   resize();
   addEventListener("resize", resize);
+  addEventListener("wirenook-scheme", () => {
+    readPaint();
+    draw();
+  });
 
   if (!prefersReducedMotion.matches) {
     addEventListener(
