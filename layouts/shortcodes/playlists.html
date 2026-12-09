@@ -1,0 +1,16 @@
+{{- /* The playlists in data/playlists.toml, each a link to itself on YouTube.
+
+    The same list the theater in the VRChat world plays; tools/playlists.py
+    publishes it for the world under /vrc/tv/. A playlist with no id yet is a
+    placeholder and is left out. Labels only: the videos are on YouTube, which
+    lists them better than this page would.
+
+    One paragraph a link rather than a list: the bubble centres its text, and
+    bullets would sit at its left edge, away from their labels. */ -}}
+<div class="contentBubble playlists">
+	{{- range site.Data.playlists.playlist }}
+		{{- if .id }}
+			<p><a href="https://www.youtube.com/playlist?list={{ .id }}">{{ .label | default .key }}</a></p>
+		{{- end }}
+	{{- end }}
+</div>
