@@ -1,0 +1,415 @@
+/* /avatars/ (layouts/vrchat/avatars.html): the avatar hall of the
+   wirenook.net world.
+
+   Loaded after the wirenook-vrchat sub-theme and scoped to .page-avatars on
+   <body>, so it can lean on that sub-theme's tokens (--wnv-*) and its dark
+   cards, which are the same by day and by night. */
+
+/* ---- the picker -------------------------------------------------------
+   A tile per pedestal, in the hall's order. Every tile is a link down to its
+   card, which is all it is without script; assets/avatars.js marks the one
+   showing with aria-current. */
+.page-avatars .avatar-picker {
+  padding: clamp(0.8rem, 2vw, 1.2rem);
+  border-radius: 1.25rem;
+}
+
+.page-avatars .avatar-picker ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-avatars .avatar-picker .avatar-pick {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.3rem 0.5rem;
+  border: 1px solid var(--wnv-border);
+  border-radius: 0.9rem;
+  background: var(--wnv-sunken);
+  color: var(--wnv-text);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.page-avatars .avatar-picker .avatar-pick:hover,
+.page-avatars .avatar-picker .avatar-pick:focus-visible {
+  border-color: var(--wnv-line-soft);
+  color: var(--wnv-link-hover);
+}
+
+.page-avatars .avatar-picker .avatar-pick:focus-visible {
+  outline: 2px solid #e7fcff;
+  outline-offset: 2px;
+}
+
+.page-avatars .avatar-picker .avatar-pick[aria-current="true"] {
+  border-color: var(--wnv-line);
+  background: rgba(31, 209, 237, 0.16);
+  box-shadow: 0 0 0 1px var(--wnv-line);
+}
+
+.page-avatars .avatar-picker .avatar-pick-picture {
+  display: block;
+  width: 100%;
+  max-width: 5rem;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* ---- a card per avatar ------------------------------------------------- */
+.page-avatars .avatar-hall {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.page-avatars .avatar-hall> :last-child {
+  margin-bottom: 0;
+}
+
+/* Only one card at a time once the script has run; the attribute is its. */
+.page-avatars .avatar-card[hidden] {
+  display: none;
+}
+
+.page-avatars .avatar-card {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: clamp(1rem, 2.4vw, 1.8rem);
+  align-items: start;
+  margin: 0;
+  border-radius: 1.5rem;
+  text-align: left;
+  scroll-margin-top: 1rem;
+}
+
+/* The cut-outs are renders on transparency, so they stand on a pool of the
+   site's own sky. */
+.page-avatars .avatar-stage {
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 92%, rgba(215, 251, 255, 0.55), transparent 70%),
+    linear-gradient(170deg, #5aa8dc, #365fc6 70%, #6d2c95);
+  overflow: hidden;
+}
+
+.page-avatars .avatar-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.page-avatars .avatar-name {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.page-avatars .avatar-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.page-avatars .avatar-platforms li,
+.page-avatars .avatar-stat-on {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--wnv-line);
+  border-radius: 999px;
+  background: rgba(31, 209, 237, 0.12);
+  color: var(--wnv-line-soft);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.page-avatars .avatar-stat-on {
+  padding: 0 0.45rem;
+  font-size: 0.72rem;
+}
+
+.page-avatars .avatar-description {
+  margin: 0 0 0.9rem;
+  line-height: 1.55;
+}
+
+.page-avatars .avatar-link {
+  justify-content: flex-start;
+  margin: 0 0 1rem;
+}
+
+.page-avatars .avatar-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.page-avatars .avatar-stats div {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--wnv-border);
+  border-radius: 0.75rem;
+  background: var(--wnv-sunken);
+}
+
+.page-avatars .avatar-stats dt {
+  color: var(--wnv-muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.page-avatars .avatar-stats dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-avatars .avatar-subhead {
+  margin: 0 0 0.5rem;
+  color: var(--wnv-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.page-avatars .avatar-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.35rem 0.8rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.page-avatars .avatar-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* The icons are the world's radial-menu stickers, drawn to sit on a dark
+   disc as they do in the game and on the hall's boards. */
+.page-avatars .avatar-icon {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.12rem;
+  border-radius: 50%;
+  background: #6d2c95;
+}
+
+/* ---- the menu ---------------------------------------------------------- */
+.page-avatars .avatar-menu {
+  margin: 0;
+}
+
+.page-avatars .avatar-menu> summary {
+  margin: 0;
+  cursor: pointer;
+}
+
+.page-avatars .avatar-menu-list {
+  margin: 0.3rem 0 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 1px solid var(--wnv-border);
+  list-style: none;
+}
+
+.page-avatars .avatar-menu> .avatar-menu-list {
+  margin-top: 0.5rem;
+}
+
+.page-avatars .avatar-menu-list li {
+  margin: 0.2rem 0;
+}
+
+.page-avatars .avatar-menu-list summary,
+.page-avatars .avatar-menu-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.page-avatars .avatar-menu-list summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.page-avatars .avatar-menu-list summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A submenu says it opens the way the game's own does, with a chevron. */
+.page-avatars .avatar-menu-list summary::after {
+  content: "›";
+  color: var(--wnv-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: rotate 160ms ease;
+}
+
+.page-avatars .avatar-menu-list details[open]> summary::after {
+  rotate: 90deg;
+}
+
+.page-avatars .avatar-menu-list .avatar-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.page-avatars .avatar-menu-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.page-avatars .avatar-menu-kind {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: rgba(185, 168, 255, 0.18);
+  color: var(--wnv-muted);
+  font-size: 0.72rem;
+}
+
+/* ---- the feature table ------------------------------------------------- */
+.page-avatars .feature-table-card {
+  padding: clamp(0.8rem, 2vw, 1.2rem);
+  border-radius: 1.25rem;
+  text-align: left;
+}
+
+.page-avatars .feature-table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.page-avatars .feature-table-scroll:focus-visible {
+  outline: 2px solid #e7fcff;
+  outline-offset: 2px;
+}
+
+.page-avatars .feature-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.85rem;
+}
+
+.page-avatars .feature-table :is(th, td) {
+  padding: 0.2rem 0.12rem;
+  text-align: center;
+  vertical-align: bottom;
+}
+
+.page-avatars .feature-groups th {
+  padding: 0.2rem 0.4rem;
+  border-left: 2px solid var(--wnv-surface);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: #6d2c95;
+  color: var(--wnv-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The columns' names stand on end, as on the hall's own table. */
+.page-avatars .feature-column {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.page-avatars .feature-column-name {
+  max-height: 9.5rem;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.page-avatars .feature-table tbody tr:nth-child(odd) :is(th, td) {
+  background: var(--wnv-sunken);
+}
+
+.page-avatars .feature-table tbody :is(th, td) {
+  vertical-align: middle;
+}
+
+/* The avatars' names held at the left edge while the columns scroll. */
+.page-avatars .feature-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding: 0.35rem 0.7rem 0.35rem 0.4rem;
+  background: var(--wnv-surface);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.page-avatars .feature-table .avatar-icon {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.page-avatars .feature-mark {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid var(--wnv-line-soft);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.page-avatars .feature-mark.is-all {
+  background: var(--wnv-line-soft);
+}
+
+.page-avatars .feature-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0.8rem 0 0;
+  color: var(--wnv-muted);
+  font-size: 0.85rem;
+}
+
+/* ---- the presence diagram --------------------------------------------- */
+.page-avatars .presence-card {
+  margin: 0;
+  padding: clamp(0.5rem, 1.6vw, 1rem);
+  border-radius: 1.25rem;
+}
+
+.page-avatars .presence-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 48rem) {
+  .page-avatars .avatar-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-avatars .avatar-stage {
+    max-width: 20rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+}

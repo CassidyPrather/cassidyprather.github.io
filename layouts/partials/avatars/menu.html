@@ -1,0 +1,25 @@
+{{- /* One level of an avatar's expressions menu, as cass-avatar built it
+    (docs/menus.json, copied by tools/avatars.py). A submenu opens in place,
+    so the whole tree is readable without script and none of it is shown
+    until asked for. Takes the entries and the icon paths by name. The names
+    for each kind of control are the ones the world's menu boards use
+    (modules/wirenook-world/scripts/hall-pictures.py, KINDS). */ -}}
+{{- $icons := .icons -}}
+{{- $kinds := dict "Toggle" "switch" "Button" "button" "RadialPuppet" "dial" "SubMenu" "menu" "TwoAxisPuppet" "stick" "FourAxisPuppet" "stick" -}}
+<ul class="avatar-menu-list">
+	{{- range .entries }}
+		{{- $icon := index $icons .icon }}
+		{{- $chip := "" }}
+		{{- with $icon }}{{ $chip = printf `<img class="avatar-icon" src="%s" alt="" loading="lazy" width="24" height="24">` (. | relURL) }}{{ end }}
+		<li>
+			{{- if .entries }}
+				<details>
+					<summary>{{ $chip | safeHTML }}<span class="avatar-menu-name">{{ .name }}</span></summary>
+					{{ partial "avatars/menu.html" (dict "entries" .entries "icons" $icons) }}
+				</details>
+			{{- else }}
+				<span class="avatar-menu-entry">{{ $chip | safeHTML }}<span class="avatar-menu-name">{{ .name }}</span><span class="avatar-menu-kind">{{ index $kinds .type | default (lower .type) }}</span></span>
+			{{- end }}
+		</li>
+	{{- end }}
+</ul>

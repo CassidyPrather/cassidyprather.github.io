@@ -70,6 +70,19 @@ pip install playwright pypdf && playwright install chromium
 python tools/resume.py build   # print the PDF, then prove it reads back
 ```
 
+### Avatars
+
+`/avatars/` is the avatar hall of the wirenook.net VRChat world. Its data,
+pictures, icons and the presence diagram are copied out of a
+[cass-avatar](https://github.com/CassidyPrather/cass-avatar) checkout and
+committed, so the site builds without one. Run it again whenever the avatars
+change, and read the diff:
+
+```sh
+python tools/avatars.py pull     # from ../cass-avatar, or --from PATH
+python tools/avatars.py check    # say what a pull would change; write nothing
+```
+
 See also (closely related): [`CassidyPrather/game-prototypes`](https://github.com/CassidyPrather/game-prototypes)
 
 Overflow is a pain:

@@ -1,0 +1,206 @@
+{{/* /avatars/: the avatar hall of the wirenook.net world, on the web.
+
+     Everything here is built from data/avatars.json, which tools/avatars.py
+     copies out of the cass-avatar repository along with the pictures, icons
+     and the presence diagram under static/images/wirenook/avatars/. The
+     page's own words are in content/avatars.md; the hall's are in the data.
+
+     Three parts, as in the world: the pedestals (a picker, and a card for
+     each avatar), the feature table that stands at the hall's door, and
+     the presence diagram. Without script every card is shown, one after
+     another, and the picker is a list of links down to them;
+     assets/avatars.js turns that into one card at a time.
+
+     A VRChat page like the others, so it wears the same sub-theme; its own
+     rules are in assets/avatars.css. */}}
+
+{{ define "body-class" }}theme-wirenook-vrchat page-avatars{{ end }}
+
+{{ define "head" }}
+	{{ partial "sub-theme.html" "wirenook-vrchat" }}
+	{{ with resources.Get "avatars.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ end }}
+
+{{ define "main" }}
+{{ $data := site.Data.avatars }}
+{{ $icons := $data.icons }}
+{{ $platforms := dict "pc" "PC" "android" "Android" "ios" "iOS" }}
+<main class="license-main">
+	<section class="index-window">
+		<div class="window-topline">
+			<h2>{{ .Title }}</h2>
+			{{ with site.GetPage "/vrchat" }}<a class="status-light" href="{{ .RelPermalink }}"><-- {{ .Title }}</a>{{ end }}
+		</div>
+
+		<div class="vrc-content">
+			{{ .Content }}
+
+			{{ with site.Params.vrchat.world }}
+				<div class="contentBubble vrc-buttons">
+					<a class="vrc-button" href="{{ . }}" rel="noopener">Visit wirenook.net</a>
+				</div>
+			{{ end }}
+
+			<h3 id="hall">Hall</h3>
+			<div class="avatar-hall" data-avatar-hall>
+				<nav class="contentBubble avatar-picker" aria-label="Avatars">
+					<ul>
+						{{ range $data.avatars }}
+							<li>
+								<a class="avatar-pick" href="#{{ .slug }}" data-avatar-pick="{{ .slug }}">
+									{{ with .picture }}
+										{{ partial "responsive-image.html" (dict
+											"src" .
+											"widths" (slice 96 192)
+											"sizes" "6rem"
+											"class" "avatar-pick-picture"
+											"alt" ""
+											"loading" "lazy"
+											)
+										}}
+									{{ end }}
+									<span>{{ .label }}</span>
+								</a>
+							</li>
+						{{ end }}
+					</ul>
+				</nav>
+
+				{{ range $i, $avatar := $data.avatars }}
+					<article class="contentBubble avatar-card" id="{{ .slug }}" data-avatar="{{ .slug }}" aria-labelledby="{{ .slug }}-name">
+						<div class="avatar-stage">
+							{{ with .picture }}
+								{{ partial "responsive-image.html" (dict
+									"src" .
+									"widths" (slice 320 512)
+									"sizes" "(min-width: 60rem) 20rem, min(20rem, 80vw)"
+									"class" "avatar-picture"
+									"alt" ""
+									"loading" (cond (eq $i 0) "eager" "lazy")
+									)
+								}}
+							{{ end }}
+						</div>
+
+						<div class="avatar-about">
+							<h4 class="avatar-name" id="{{ .slug }}-name">{{ .label }}</h4>
+							{{ with .platforms }}
+								<ul class="avatar-platforms" aria-label="Platforms">
+									{{ range . }}<li>{{ index $platforms . | default . }}</li>{{ end }}
+								</ul>
+							{{ end }}
+							<p class="avatar-description">{{ .description }}</p>
+							{{ with .url }}
+								<p class="vrc-buttons avatar-link"><a class="vrc-button" href="{{ . }}" rel="noopener">VRChat</a></p>
+							{{ end }}
+
+							{{ with .stats }}
+								<dl class="avatar-stats">
+									{{ with .performance }}
+										<div><dt>Performance</dt><dd>{{ replaceRE "([a-z])([A-Z])" "$1 $2" . }}{{ with $avatar.stats.platform }} <span class="avatar-stat-on">{{ index $platforms . | default . }}</span>{{ end }}</dd></div>
+									{{ end }}
+									{{ with .triangles }}<div><dt>Triangles</dt><dd>{{ lang.FormatNumberCustom 0 . }}</dd></div>{{ end }}
+									{{ with .materials }}<div><dt>Materials</dt><dd>{{ . }}</dd></div>{{ end }}
+									{{ with .bones }}<div><dt>Bones</dt><dd>{{ . }}</dd></div>{{ end }}
+									{{ with .textures }}<div><dt>Textures</dt><dd>{{ . }} MB</dd></div>{{ end }}
+									{{ with .version }}<div><dt>Version</dt><dd>{{ . }}</dd></div>{{ end }}
+								</dl>
+							{{ end }}
+
+							{{ with .features }}
+								<h5 class="avatar-subhead">Features</h5>
+								<ul class="avatar-features">
+									{{ range . }}
+										<li>
+											{{ with index $icons .icon }}<img class="avatar-icon" src="{{ . | relURL }}" alt="" loading="lazy" width="28" height="28">{{ end }}
+											<span>{{ .label }}</span>
+										</li>
+									{{ end }}
+								</ul>
+							{{ end }}
+
+							{{ with .menu }}
+								<details class="avatar-menu">
+									<summary class="avatar-subhead">Menu</summary>
+									{{ partial "avatars/menu.html" (dict "entries" . "icons" $icons) }}
+								</details>
+							{{ end }}
+						</div>
+					</article>
+				{{ end }}
+			</div>
+
+			<h3 id="features">Features</h3>
+			{{/* The hall's feature table: an avatar to a row, a feature to a
+			     column, in groups. A filled dot is a feature on every platform
+			     the avatar is for, a ring one it carries on PC alone. Wider than
+			     a phone, so it scrolls sideways inside its card, with the
+			     avatars' names held at the left edge. */}}
+			<div class="contentBubble feature-table-card">
+				<div class="feature-table-scroll" tabindex="0" role="region" aria-labelledby="features">
+					<table class="feature-table">
+						<thead>
+							<tr class="feature-groups">
+								<td></td>
+								{{ $groups := slice }}
+								{{ $spans := dict }}
+								{{ range $data.columns }}
+									{{ if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}
+									{{ $spans = merge $spans (dict .group (add (index $spans .group | default 0) 1)) }}
+								{{ end }}
+								{{ range $groups }}<th scope="colgroup" colspan="{{ index $spans . }}">{{ . }}</th>{{ end }}
+							</tr>
+							<tr class="feature-columns">
+								<td></td>
+								{{ range $data.columns }}
+									<th scope="col" title="{{ .label }}">
+										<span class="feature-column">
+											{{ with index $icons .icon }}<img class="avatar-icon" src="{{ . | relURL }}" alt="" loading="lazy" width="28" height="28">{{ end }}
+											<span class="feature-column-name">{{ .short }}</span>
+										</span>
+									</th>
+								{{ end }}
+							</tr>
+						</thead>
+						<tbody>
+							{{ range $data.avatars }}
+								{{ $cells := .cells }}
+								<tr>
+									<th scope="row"><a href="#{{ .slug }}" data-avatar-pick="{{ .slug }}">{{ .label }}</a></th>
+									{{ range $data.columns }}
+										{{ $reach := index $cells .icon }}
+										<td>
+											{{- if eq $reach "all" -}}
+												<span class="feature-mark is-all" role="img" aria-label="All platforms"></span>
+											{{- else if $reach -}}
+												<span class="feature-mark is-pc" role="img" aria-label="PC only"></span>
+											{{- end -}}
+										</td>
+									{{ end }}
+								</tr>
+							{{ end }}
+						</tbody>
+					</table>
+				</div>
+				<p class="feature-key">
+					<span><span class="feature-mark is-all" aria-hidden="true"></span> All platforms</span>
+					<span><span class="feature-mark is-pc" aria-hidden="true"></span> PC only</span>
+				</p>
+			</div>
+
+			{{ with $data.presence }}
+				<h3 id="presence">Presence</h3>
+				{{/* Drawn by adventure-tools' tools/presence_diagram.py and
+				     copied as it is, its own background and all. The alt text is
+				     the diagram's own title. */}}
+				<figure class="contentBubble presence-card">
+					{{/* Linked to itself: on a phone the card is too narrow to read, and
+					     the drawing is a vector, so the full view is sharp. */}}
+					<a href="{{ . | relURL }}"><img class="presence-diagram" src="{{ . | relURL }}" alt="Who sees and hears whom" width="2048" height="1152" loading="lazy"></a>
+				</figure>
+			{{ end }}
+		</div>
+	</section>
+</main>
+{{ with resources.Get "avatars.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Who sees and hears whom under presence (net.wirenook.adventure-tools).
+     Written by tools/presence_diagram.py; edit that, not this. The icons are
+     net.wirenook.assets' menu icons, the colours its palette. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2048" height="1152" viewBox="0 0 2048 1152" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .body, .soft, .glow, .warm { stroke: #271452; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+      .body { fill: #d7fbff; }
+      .soft { fill: #b9a8ff; }
+      .glow { fill: #ff00e6; }
+      .warm { fill: #ff6600; }
+      .mark { fill: none; stroke: #271452; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+      .dot { fill: #271452; }
+      .edge, .core { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+      .edge { stroke: #271452; stroke-width: 28; }
+      .core { stroke: #d7fbff; stroke-width: 12; }
+      .limb.edge { stroke-width: 38; }
+      .limb.core { stroke-width: 22; }
+      .core.soft { stroke: #b9a8ff; }
+      .core.glow { stroke: #ff00e6; }
+      .core.warm { stroke: #ff6600; }
+      .solid.edge { fill: #271452; stroke-width: 16; }
+      .solid.core { fill: #d7fbff; stroke: none; }
+      .solid.core.soft { fill: #b9a8ff; }
+      .solid.core.glow { fill: #ff00e6; }
+      .solid.core.warm { fill: #ff6600; }
+    </style>
+    <filter id="extrude" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#6d2c95"/>
+      <feComposite in2="SourceAlpha" operator="in" result="silhouette"/>
+      <feOffset in="silhouette" dx="4" dy="4" result="near"/>
+      <feOffset in="silhouette" dx="8" dy="8" result="far"/>
+      <feMerge>
+        <feMergeNode in="far"/>
+        <feMergeNode in="near"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="head-yes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6fcf8f"/></marker><marker id="head-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff3b3b"/></marker><marker id="head-quiet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b0aed5"/></marker>
+    <g id="eye"><circle r="17" fill="none" stroke-width="7"/><circle r="7"/></g><g id="ear"><circle r="6"/><path d="M 14,-14 A 20,20 0 0 1 14,14 M 22,-22 A 31,31 0 0 1 22,22 M -14,-14 A 20,20 0 0 0 -14,14 M -22,-22 A 31,31 0 0 0 -22,22" fill="none" stroke-width="5.5" stroke-linecap="round"/></g>
+    <symbol id="icon-see-audience" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 42,86 Q 122,20 202,86 Q 122,152 42,86 Z"/>
+    <circle class="glow" cx="122" cy="86" r="26"/>
+    <circle class="dot" cx="122" cy="86" r="10"/>
+    <path class="soft" d="M 28,214 L 28,190 Q 28,160 58,160 Q 88,160 88,190 L 88,214 Z"/>
+    <path class="soft" d="M 92,214 L 92,190 Q 92,160 122,160 Q 152,160 152,190 L 152,214 Z"/>
+    <path class="soft" d="M 156,214 L 156,190 Q 156,160 186,160 Q 216,160 216,190 L 216,214 Z"/>
+  </g></symbol>
+    <symbol id="icon-seen-by-audience" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 72,150 Q 72,96 122,96 Q 172,96 172,150 Z"/>
+    <circle class="body" cx="122" cy="56" r="28"/>
+    <path class="soft" d="M 28,214 L 28,190 Q 28,160 58,160 Q 88,160 88,190 L 88,214 Z"/>
+    <path class="soft" d="M 92,214 L 92,190 Q 92,160 122,160 Q 152,160 152,190 L 152,214 Z"/>
+    <path class="soft" d="M 156,214 L 156,190 Q 156,160 186,160 Q 216,160 216,190 L 216,214 Z"/>
+  </g></symbol>
+    <symbol id="icon-presence" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="edge" d="M 120,198 Q 120,146 164,146 Q 208,146 208,198 Z"/>
+    <circle class="edge" cx="164" cy="92" r="24"/>
+    <path class="core" d="M 120,198 Q 120,146 164,146 Q 208,146 208,198 Z"/>
+    <circle class="core" cx="164" cy="92" r="24"/>
+    <path class="body" d="M 26,206 Q 26,126 92,126 Q 158,126 158,206 Z"/>
+    <circle class="body" cx="92" cy="74" r="34"/>
+  </g></symbol>
+    <symbol id="icon-shown-everyone" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 20,92 Q 100,18 180,92 Q 100,166 20,92 Z"/>
+    <circle class="soft" cx="100" cy="92" r="28"/>
+    <circle class="dot" cx="100" cy="92" r="11"/>
+    <circle class="body" cx="150" cy="198" r="20"/>
+    <circle class="body" cx="202" cy="198" r="20"/>
+    <circle class="body" cx="176" cy="160" r="20"/>
+  </g></symbol>
+    <symbol id="icon-heard-everyone" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <polygon class="body" points="22,70 52,70 96,30 96,154 52,114 22,114"/>
+    <path class="edge" d="M 124,62 A 42 42 0 0 1 124,122"/>
+    <path class="core" d="M 124,62 A 42 42 0 0 1 124,122"/>
+    <circle class="body" cx="150" cy="198" r="20"/>
+    <circle class="body" cx="202" cy="198" r="20"/>
+    <circle class="body" cx="176" cy="160" r="20"/>
+  </g></symbol>
+    <symbol id="icon-game-master" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 122,22 C 58,44 40,116 48,210 L 196,210 C 204,116 186,44 122,22 Z"/>
+    <path class="dot" d="M 122,66 C 88,78 78,118 82,170 L 162,170 C 166,118 156,78 122,66 Z"/>
+    <polygon class="glow" points="122,176 138,194 122,212 106,194"/>
+  </g></symbol>
+    <symbol id="icon-audience" viewBox="0 0 256 256"><g filter="url(#extrude)"><circle class="soft" cx="58" cy="108" r="24"/><circle class="soft" cx="122" cy="96" r="26"/><circle class="soft" cx="186" cy="108" r="24"/><path class="soft" d="M 22,190 L 22,170 Q 22,140 58,140 Q 94,140 94,170 L 94,190 Z"/><path class="soft" d="M 150,190 L 150,170 Q 150,140 186,140 Q 222,140 222,170 L 222,190 Z"/><path class="soft" d="M 82,196 L 82,166 Q 82,130 122,130 Q 162,130 162,166 L 162,196 Z"/></g></symbol>
+    <symbol id="icon-player" viewBox="0 0 256 256"><g filter="url(#extrude)"><path class="body" d="M 60,206 Q 60,128 122,128 Q 184,128 184,206 Z"/><circle class="body" cx="122" cy="76" r="34"/></g></symbol>
+    <symbol id="icon-choose" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 28,204 Q 28,136 84,136 Q 140,136 140,204 Z"/>
+    <circle class="body" cx="84" cy="92" r="30"/>
+    <path class="glow" d="M 94,204 Q 94,124 156,124 Q 218,124 218,204 Z"/>
+    <circle class="glow" cx="156" cy="74" r="34"/>
+  </g></symbol>
+    <symbol id="icon-on-stage" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 22,206 Q 22,128 84,128 Q 146,128 146,206 Z"/>
+    <circle class="body" cx="84" cy="76" r="34"/>
+    <path class="edge" d="M 168,84 A 36 36 0 0 1 168,136"/>
+    <path class="edge" d="M 194,58 A 70 70 0 0 1 194,162"/>
+    <path class="core" d="M 168,84 A 36 36 0 0 1 168,136"/>
+    <path class="core" d="M 194,58 A 70 70 0 0 1 194,162"/>
+  </g></symbol>
+    <symbol id="icon-backstage" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="soft" d="M 34,52 L 118,52 Q 116,120 96,206 L 34,206 Z"/>
+    <path class="soft" d="M 210,52 L 126,52 Q 128,120 148,206 L 210,206 Z"/>
+    <path class="mark" d="M 66,84 Q 64,140 58,190"/>
+    <path class="mark" d="M 178,84 Q 180,140 186,190"/>
+    <rect class="glow" x="22" y="30" width="200" height="34" rx="10"/>
+  </g></symbol>
+    <symbol id="icon-narrate" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="edge" d="M 32,198 Q 32,140 86,140 Q 140,140 140,198 Z"/>
+    <circle class="edge" cx="86" cy="80" r="28"/>
+    <path class="core" d="M 32,198 Q 32,140 86,140 Q 140,140 140,198 Z"/>
+    <circle class="core" cx="86" cy="80" r="28"/>
+    <path class="edge" d="M 168,84 A 36 36 0 0 1 168,136"/>
+    <path class="edge" d="M 194,58 A 70 70 0 0 1 194,162"/>
+    <path class="core" d="M 168,84 A 36 36 0 0 1 168,136"/>
+    <path class="core" d="M 194,58 A 70 70 0 0 1 194,162"/>
+  </g></symbol>
+    <symbol id="icon-whisper" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="edge" d="M 32,198 Q 32,140 86,140 Q 140,140 140,198 Z"/>
+    <circle class="edge" cx="86" cy="80" r="28"/>
+    <path class="core" d="M 32,198 Q 32,140 86,140 Q 140,140 140,198 Z"/>
+    <circle class="core" cx="86" cy="80" r="28"/>
+    <path class="edge" d="M 162,84 A 36 36 0 0 1 162,136"/>
+    <path class="core" d="M 162,84 A 36 36 0 0 1 162,136"/>
+    <circle class="glow" cx="204" cy="150" r="24"/>
+  </g></symbol>
+    <symbol id="icon-appear" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 22,206 Q 22,128 84,128 Q 146,128 146,206 Z"/>
+    <circle class="body" cx="84" cy="76" r="34"/>
+    <path class="edge" d="M 162,84 A 36 36 0 0 1 162,136"/>
+    <path class="core" d="M 162,84 A 36 36 0 0 1 162,136"/>
+    <circle class="glow" cx="204" cy="150" r="24"/>
+  </g></symbol>
+    <symbol id="icon-unseen" viewBox="0 0 256 256"><g filter="url(#extrude)">
+    <path class="body" d="M 26,122 Q 122,34 218,122 Q 122,210 26,122 Z"/>
+    <circle class="soft" cx="122" cy="122" r="34"/>
+    <circle class="dot" cx="122" cy="122" r="13"/>
+    <path class="edge" d="M 62,202 L 182,42"/>
+    <path class="core glow" d="M 62,202 L 182,42"/>
+  </g></symbol>
+  </defs>
+  <rect width="2048" height="1152" fill="#13153f"/>
+  <text x="64" y="104" font-size="60" font-weight="bold" fill="#d7fbff" text-anchor="start">Who sees and hears whom</text>
+  <rect x="40" y="150" width="1010" height="962" rx="24" fill="#242949"/>
+  <text x="80" y="212" font-size="36" font-weight="bold" fill="#b0aed5" text-anchor="start">As it loads</text>
+  <path d="M 214,392 C 40,300 40,640 198,536" fill="none" stroke="#6fcf8f" stroke-width="6" stroke-linecap="round" marker-end="url(#head-yes)"/>
+  <text x="94" y="642" font-size="34" font-weight="bold" fill="#6fcf8f" text-anchor="middle">sees</text><text x="94" y="682" font-size="34" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <path d="M 876,392 C 1050,300 1050,640 892,536" fill="none" stroke="#6fcf8f" stroke-width="6" stroke-linecap="round" marker-end="url(#head-yes)"/>
+  <text x="996" y="642" font-size="34" font-weight="bold" fill="#6fcf8f" text-anchor="middle">sees</text><text x="996" y="682" font-size="34" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <path d="M 410,422 L 670,422" fill="none" stroke="#6fcf8f" stroke-width="6" stroke-linecap="round" marker-end="url(#head-yes)"/>
+  <rect x="497.0" y="374.0" width="96.0" height="96.0" rx="48.0" fill="#242949" stroke="#3b3550" stroke-width="3"/><use href="#icon-see-audience" x="508.8" y="385.8" width="76.0" height="76.0"/>
+  <text x="545.0" y="324" font-size="34" font-weight="bold" fill="#6fcf8f" text-anchor="middle">sees</text><text x="545.0" y="364" font-size="34" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <path d="M 680,518 L 420,518" fill="none" stroke="#ff3b3b" stroke-width="6" stroke-linecap="round" marker-end="url(#head-no)"/>
+  <rect x="497.0" y="470.0" width="96.0" height="96.0" rx="48.0" fill="#242949" stroke="#3b3550" stroke-width="3"/><use href="#icon-seen-by-audience" x="508.8" y="481.8" width="76.0" height="76.0"/>
+  <text x="545.0" y="606" font-size="34" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="545.0" y="646" font-size="34" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t hear</text>
+  <path d="M 484,797 L 356,582" fill="none" stroke="#ff3b3b" stroke-width="6" stroke-linecap="round" marker-end="url(#head-no)"/>
+  <rect x="372.1" y="641.3" width="96.0" height="96.0" rx="48.0" fill="#242949" stroke="#3b3550" stroke-width="3"/><use href="#icon-presence" x="383.8" y="653.1" width="76.0" height="76.0"/>
+  <text x="350.050382586084" y="789.3006451451613" font-size="34" font-weight="bold" fill="#ff3b3b" text-anchor="end">can&#8217;t see</text><text x="350.050382586084" y="829.3006451451613" font-size="34" font-weight="bold" fill="#ff3b3b" text-anchor="end">can&#8217;t hear</text>
+  <path d="M 606,797 L 734,582" fill="none" stroke="#ff3b3b" stroke-width="6" stroke-linecap="round" marker-end="url(#head-no)"/>
+  <rect x="589.9" y="646.3" width="160.0" height="86.0" rx="43.0" fill="#242949" stroke="#3b3550" stroke-width="3"/><use href="#icon-shown-everyone" x="601.5" y="657.8" width="66.0" height="66.0"/><use href="#icon-heard-everyone" x="675.5" y="657.8" width="66.0" height="66.0"/>
+  <text x="739.949617413916" y="789.3006451451613" font-size="34" font-weight="bold" fill="#ff3b3b" text-anchor="start">can&#8217;t see</text><text x="739.949617413916" y="829.3006451451613" font-size="34" font-weight="bold" fill="#ff3b3b" text-anchor="start">can&#8217;t hear</text>
+  <circle cx="290" cy="470" r="108" fill="#0b0c25" stroke="#b9a8ff" stroke-width="7"/><use href="#icon-game-master" x="215.4" y="395.4" width="156.6" height="156.6"/><text x="290" y="336" font-size="42" font-weight="bold" fill="#b9a8ff" text-anchor="middle">Tragedians</text>
+  <circle cx="800" cy="470" r="108" fill="#0b0c25" stroke="#50afc8" stroke-width="7"/><use href="#icon-audience" x="725.4" y="395.4" width="156.6" height="156.6"/><text x="800" y="336" font-size="42" font-weight="bold" fill="#50afc8" text-anchor="middle">Audience</text>
+  <circle cx="545" cy="900" r="108" fill="#0b0c25" stroke="#e0b65a" stroke-width="7"/><use href="#icon-player" x="470.4" y="825.4" width="156.6" height="156.6"/><text x="545" y="1060" font-size="42" font-weight="bold" fill="#e0b65a" text-anchor="middle">Players</text>
+  <rect x="1080" y="150" width="928" height="662" rx="24" fill="#242949"/>
+  <use href="#icon-game-master" x="1113.5" y="177.5" width="64.0" height="64.0"/>
+  <text x="1192" y="220" font-size="36" font-weight="bold" fill="#b0aed5" text-anchor="start">Tragedian presets</text>
+  <use href="#icon-player" x="1465.7" y="247.7" width="72.0" height="72.0"/>
+  <text x="1500" y="350" font-size="30" font-weight="bold" fill="#e0b65a" text-anchor="middle">Players</text>
+  <use href="#icon-choose" x="1671.7" y="247.7" width="72.0" height="72.0"/>
+  <text x="1706" y="350" font-size="30" font-weight="bold" fill="#ffd6f5" text-anchor="middle">The chosen</text>
+  <use href="#icon-audience" x="1877.7" y="247.7" width="72.0" height="72.0"/>
+  <text x="1912" y="350" font-size="30" font-weight="bold" fill="#50afc8" text-anchor="middle">Audience</text>
+  <line x1="1116" y1="372" x2="1972" y2="372" stroke="#3b3550" stroke-width="3"/>
+  <rect x="1104" y="388" width="880" height="66" rx="12" fill="#13153f" opacity="0.45"/>
+  <use href="#icon-on-stage" x="1128.4" y="396.4" width="58.0" height="58.0"/>
+  <text x="1204" y="436" font-size="32" font-weight="bold" fill="#d7fbff" text-anchor="start">Everyone</text>
+  <text x="1500" y="416" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">sees</text><text x="1500" y="447" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <text x="1706" y="416" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">sees</text><text x="1706" y="447" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <text x="1912" y="416" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">sees</text><text x="1912" y="447" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <use href="#icon-backstage" x="1128.4" y="462.4" width="58.0" height="58.0"/>
+  <text x="1204" y="502" font-size="32" font-weight="bold" fill="#d7fbff" text-anchor="start">Backstage</text>
+  <text x="1500" y="482" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1500" y="513" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t hear</text>
+  <text x="1706" y="482" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1706" y="513" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t hear</text>
+  <text x="1912" y="482" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1912" y="513" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t hear</text>
+  <rect x="1104" y="520" width="880" height="66" rx="12" fill="#13153f" opacity="0.45"/>
+  <use href="#icon-narrate" x="1128.4" y="528.4" width="58.0" height="58.0"/>
+  <text x="1204" y="568" font-size="32" font-weight="bold" fill="#d7fbff" text-anchor="start">Narrate</text>
+  <text x="1500" y="548" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1500" y="579" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <text x="1706" y="548" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1706" y="579" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <text x="1912" y="548" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1912" y="579" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <use href="#icon-whisper" x="1128.4" y="594.4" width="58.0" height="58.0"/>
+  <text x="1204" y="634" font-size="32" font-weight="bold" fill="#d7fbff" text-anchor="start">Whisper</text>
+  <text x="1500" y="614" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1500" y="645" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t hear</text>
+  <text x="1706" y="614" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1706" y="645" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <text x="1912" y="614" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1912" y="645" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <rect x="1104" y="652" width="880" height="66" rx="12" fill="#13153f" opacity="0.45"/>
+  <use href="#icon-appear" x="1128.4" y="660.4" width="58.0" height="58.0"/>
+  <text x="1204" y="700" font-size="32" font-weight="bold" fill="#d7fbff" text-anchor="start">Appear</text>
+  <text x="1500" y="680" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1500" y="711" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t hear</text>
+  <text x="1706" y="680" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">sees</text><text x="1706" y="711" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <text x="1912" y="680" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text><text x="1912" y="711" font-size="28" font-weight="bold" fill="#6fcf8f" text-anchor="middle">hears</text>
+  <line x1="1116" y1="726" x2="1972" y2="726" stroke="#3b3550" stroke-width="3"/>
+  <use href="#icon-unseen" x="1128.4" y="732.4" width="58.0" height="58.0"/>
+  <text x="1204" y="772" font-size="32" font-weight="bold" fill="#d7fbff" text-anchor="start">Invisible</text>
+  <text x="1500" y="768" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text>
+  <text x="1706" y="768" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text>
+  <text x="1912" y="768" font-size="28" font-weight="bold" fill="#ff3b3b" text-anchor="middle">can&#8217;t see</text>
+  <rect x="1080" y="834" width="928" height="278" rx="24" fill="#242949"/>
+  <text x="1120" y="896" font-size="36" font-weight="bold" fill="#b0aed5" text-anchor="start">Over their heads</text>
+  <g transform="translate(1190,970) scale(1.25)" fill="#6fcf8f" stroke="#6fcf8f"><use href="#eye"/><use href="#ear" y="62"/></g>
+  <text x="1246" y="996" font-size="30" font-weight="bold" fill="#6fcf8f" text-anchor="start">sees</text><text x="1246" y="1034" font-size="30" font-weight="bold" fill="#6fcf8f" text-anchor="start">hears</text>
+  <g transform="translate(1490,970) scale(1.25)" fill="#ff8a3d" stroke="#ff8a3d"><use href="#eye"/><use href="#ear" y="62"/></g>
+  <text x="1546" y="1016" font-size="30" font-weight="bold" fill="#ff8a3d" text-anchor="start">the chosen</text>
+  <g transform="translate(1790,970) scale(1.25)" fill="#ff3b3b" stroke="#ff3b3b"><use href="#eye"/><use href="#ear" y="62"/><line x1="-21" y1="21" x2="21" y2="-21" stroke-width="6"/><line x1="-21" y1="83" x2="21" y2="41" stroke-width="6"/></g>
+  <text x="1846" y="996" font-size="30" font-weight="bold" fill="#ff3b3b" text-anchor="start">can&#8217;t see</text><text x="1846" y="1034" font-size="30" font-weight="bold" fill="#ff3b3b" text-anchor="start">can&#8217;t hear</text>
+</svg>
