@@ -1,0 +1,14 @@
+{{- /* The VRChat page's way into the game itself: the wirenook.net world on
+    VRChat's site, and the page of avatars that stand in its hall. The world's
+    address is in hugo.toml under [params.vrchat], which the home page's link
+    rail reads too; the avatars link resolves through Hugo, and drops out by
+    itself if that page is ever gone. Styled in
+    assets/themes/wirenook-vrchat/02-theme.css. */ -}}
+<div class="contentBubble vrc-buttons">
+	{{- with site.Params.vrchat.world }}
+		<a class="vrc-button" href="{{ . }}" rel="noopener">Visit wirenook.net</a>
+	{{- end }}
+	{{- with site.GetPage "/avatars" }}
+		<a class="vrc-button" href="{{ .RelPermalink }}">{{ .Title }}</a>
+	{{- end }}
+</div>

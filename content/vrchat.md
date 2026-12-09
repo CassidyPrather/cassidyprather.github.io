@@ -4,6 +4,8 @@ linkTitle: "VRChat Package Listings"
 type: vrchat
 ---
 
+{{< vrc-buttons >}}
+
 <div class="contentBubble">
 <p>These are the packages my VRChat avatars and worlds are built from. Add the listing to the Creator Companion (or <a href="https://vrc-get.anatawa12.com/en/alcom/">ALCOM</a>) with the button below, then install whichever ones you want into a project.</p>
 <p>They are early. Everything is version 0.x, made for my own avatar first, and most of it has been checked in the Unity editor more than in the game. Expect rough edges.</p>

@@ -192,6 +192,12 @@ enableGitInfo = true
     # layouts/index.llms.txt reads it here too.
     url = "/game-prototypes/"
 
+  [params.vrchat]
+    # The wirenook.net world on VRChat's own site. The home page's link rail
+    # and the buttons on /vrchat/ (layouts/shortcodes/vrc-buttons.html) read
+    # it here.
+    world = "https://vrchat.com/home/world/wrld_fb7e84be-3276-443d-bcb1-104d031144d5"
+
 [markup.goldmark.renderer]
   unsafe = true
 

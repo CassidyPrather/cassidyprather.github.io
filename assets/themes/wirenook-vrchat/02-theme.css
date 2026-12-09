@@ -230,6 +230,33 @@
   background: rgba(31, 209, 237, 0.24);
 }
 
+/* ---- the buttons at the top of /vrchat/ -------------------------------
+   The listing's Add button again, for the world and the avatars page
+   (layouts/shortcodes/vrc-buttons.html). Named through the row so the
+   panel's own link colour, one class shorter, does not repaint them. */
+.theme-wirenook-vrchat .vrc-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem 1rem;
+}
+
+.theme-wirenook-vrchat .vrc-buttons .vrc-button {
+  display: inline-block;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid var(--wnv-line);
+  border-radius: 999px;
+  background: rgba(31, 209, 237, 0.12);
+  color: var(--wnv-line-soft);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.theme-wirenook-vrchat .vrc-buttons .vrc-button:hover,
+.theme-wirenook-vrchat .vrc-buttons .vrc-button:focus-visible {
+  background: rgba(31, 209, 237, 0.24);
+}
+
 .theme-wirenook-vrchat .vpm-url {
   display: block;
   margin: 0.7rem 0 0;

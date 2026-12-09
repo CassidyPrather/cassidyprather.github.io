@@ -29,6 +29,12 @@
 				<img class="link-charm" src="{{ "images/wirenook/link-charm.png" | relURL }}" alt="">
 				<span>Games</span>
 			</a>
+			{{/* Out of the site again, to the VRChat world; hugo.toml has the
+			     address, which the VRChat page's buttons read as well. */}}
+			<a class="rail-link" href="{{ site.Params.vrchat.world }}" data-label="world">
+				<img class="link-charm" src="{{ "images/wirenook/link-charm.png" | relURL }}" alt="">
+				<span>World</span>
+			</a>
 			<a class="rail-link" href="{{ "blog/" | relURL }}" data-label="blog">
 				<img class="link-charm" src="{{ "images/wirenook/link-charm.png" | relURL }}" alt="">
 				<span>Blog</span>
