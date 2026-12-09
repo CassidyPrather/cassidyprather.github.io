@@ -9,7 +9,7 @@ type: vrchat
   <p>All settings are available in the <strong>main (expanded) menu</strong>.</p>
 </div>
 <div class="contentBubble">
-  <p>On the <u>shield</u> tab, set the "shield level" to normal":</p>
+  <p>On the <u>shield</u> tab, set the "shield level" to "normal":</p>
   <img class="HorizontalImage" loading="lazy" decoding="async" src="../images/no-relicensing/slide-shield.png"/>
 </div>
 <div class="contentBubble">
