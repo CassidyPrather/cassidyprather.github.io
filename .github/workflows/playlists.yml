@@ -1,0 +1,55 @@
+name: Playlists
+
+# Keeps /vrc/tv/ -- the playlists the VRChat world's theater plays -- in step
+# with YouTube. Every hour this reads the playlists in data/playlists.toml and
+# compares them with the copy on the site; when they differ, it starts the
+# deploy, which reads them again and publishes them. Nothing is committed.
+#
+# Checking here and deploying only on a change, rather than deploying every
+# hour, is for the press kit: each deploy fetches ~37 MB of it from Git LFS.
+#
+# A run goes red when a playlist could not be read, which is when the site
+# is carrying an old copy of it forward. tools/playlists.py has the rest.
+#
+# GitHub stops scheduled workflows in a repository with no commits for 60
+# days; the Actions tab turns this one back on.
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  push:
+    branches: ["main"]
+    paths:
+      - "data/playlists.toml"
+      - "tools/playlists.py"
+      - ".github/workflows/playlists.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: playlists
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # Standard library only, on the runner's own Python.
+      - name: Compare YouTube with the site
+        id: compare
+        run: python3 tools/playlists.py check --github
+
+      # A push that changed the data file deploys anyway; this is for the
+      # hours in which only YouTube changed. It runs after a red check too:
+      # the playlists that could be read are worth publishing.
+      - name: Deploy
+        if: ${{ !cancelled() && steps.compare.outputs.changed == 'true' && github.event_name != 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main

@@ -68,6 +68,14 @@ jobs:
           done
           exit "$status"
 
+      # The VRChat world's theater: data/playlists.toml's playlists as they
+      # are on YouTube now, written to static/vrc/tv/ (never committed) for
+      # Hugo to publish. A playlist YouTube will not give this minute keeps
+      # the copy already live, so YouTube never holds a deploy up.
+      # tools/playlists.py; playlists.yml starts this workflow when they change.
+      - name: Pull the playlists
+        run: python3 tools/playlists.py pull --github --fallback https://wirenook.net/vrc/tv/playlists.json
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
