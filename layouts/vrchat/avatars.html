@@ -17,8 +17,8 @@
 {{ define "body-class" }}theme-wirenook-vrchat page-avatars{{ end }}
 
 {{ define "head" }}
-	{{ partial "sub-theme.html" "wirenook-vrchat" }}
-	{{ with resources.Get "avatars.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ partial "sub-theme.html" "wirenook-vrchat" }}
+{{ with resources.Get "avatars.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
 {{ end }}
 
 {{ define "main" }}

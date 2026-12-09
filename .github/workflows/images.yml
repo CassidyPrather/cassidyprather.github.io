@@ -60,6 +60,7 @@ jobs:
       # --with pyoxipng likewise for tools/images.py's, which cmd_optimize
       # imports lazily so that `check` and `fix` keep working without it.
       # --with pypdf likewise for tools/resume.py's, which only its PDF steps
-      # import.
+      # import. --with pillow for tools/avatars.py, which resizes the avatars'
+      # pictures.
       - name: Type check
-        run: uvx --with playwright --with pyoxipng --with pypdf ty@latest check tools
+        run: uvx --with playwright --with pyoxipng --with pypdf --with pillow ty@latest check tools

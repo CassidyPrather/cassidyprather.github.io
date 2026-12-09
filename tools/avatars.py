@@ -39,10 +39,10 @@ import argparse
 import io
 import json
 import logging
-import shutil
 import subprocess  # ruff: ignore[suspicious-subprocess-import]
 import sys
 from pathlib import Path
+from typing import Any
 
 from PIL import Image
 
@@ -81,12 +81,12 @@ SHORT = {
 }
 
 
-def _read_json(path: Path) -> object:
+def _read_json(path: Path) -> Any:  # ruff: ignore[any-type]
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _menu(entries: list[dict] | None, icons: set[str]) -> list[dict]:
-    """The menu tree as built, with only what the page shows."""
+    """Keep the menu tree as built, with only what the page shows."""
     out = []
     for entry in entries or []:
         icons.add(entry["icon"])
@@ -138,7 +138,7 @@ def build(source: Path) -> tuple[dict, dict[Path, bytes]]:
         cutout = source / "dist" / "thumbnail" / f"{slug}-cutout.png"
         if cutout.exists():
             picture = Image.open(cutout).convert("RGBA")
-            picture.thumbnail((PICTURE_SIZE, PICTURE_SIZE), Image.LANCZOS)
+            picture.thumbnail((PICTURE_SIZE, PICTURE_SIZE), Image.Resampling.LANCZOS)
             buffer = io.BytesIO()
             picture.save(buffer, "PNG", optimize=True)
             files[IMAGES / f"{slug}.png"] = buffer.getvalue()
@@ -156,8 +156,11 @@ def build(source: Path) -> tuple[dict, dict[Path, bytes]]:
                 "bones": thumb.get("bones"),
                 "textures": round(thumb.get("textureMegabytes", 0), 1),
             }
-            record["features"] = [{"label": f["label"], "icon": f["icon"]} for f in thumb.get("features", [])]
-            icons.update(f["icon"] for f in thumb.get("features", []))
+            built = thumb.get("features", [])
+            record["features"] = [
+                {"label": x["label"], "icon": x["icon"]} for x in built
+            ]
+            icons.update(x["icon"] for x in built)
         else:
             _logger.warning("no build record for %s at %s", slug, thumb_path)
         record["menu"] = _menu(menus.get(slug), icons)
@@ -172,7 +175,7 @@ def build(source: Path) -> tuple[dict, dict[Path, bytes]]:
             icon_files[name] = f"{IMAGES_URL}/icons/{name}.svg"
         elif png.exists():
             image = Image.open(png).convert("RGBA")
-            image.thumbnail((ICON_PNG_SIZE, ICON_PNG_SIZE), Image.LANCZOS)
+            image.thumbnail((ICON_PNG_SIZE, ICON_PNG_SIZE), Image.Resampling.LANCZOS)
             buffer = io.BytesIO()
             image.save(buffer, "PNG", optimize=True)
             files[ICONS / f"{name}.png"] = buffer.getvalue()
@@ -183,17 +186,19 @@ def build(source: Path) -> tuple[dict, dict[Path, bytes]]:
     diagram = source / DIAGRAM
     data = {"columns": columns, "avatars": avatars, "icons": icon_files}
     if diagram.exists():
-        files[IMAGES / "presence-diagram.svg"] = diagram.read_bytes().replace(b"\r\n", b"\n")
+        svg = diagram.read_bytes().replace(b"\r\n", b"\n")
+        files[IMAGES / "presence-diagram.svg"] = svg
         data["presence"] = f"{IMAGES_URL}/presence-diagram.svg"
     else:
         _logger.warning("no presence diagram at %s", diagram)
 
-    files[DATA] = (json.dumps(data, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+    text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    files[DATA] = text.encode("utf-8")
     return data, files
 
 
 def _owned() -> set[Path]:
-    """The files a pull owns and may delete: everything it writes under IMAGES."""
+    """List the files a pull owns and may delete: all it writes under IMAGES."""
     owned = {DATA}
     if IMAGES.exists():
         owned.update(p for p in IMAGES.rglob("*") if p.is_file())
@@ -201,12 +206,18 @@ def _owned() -> set[Path]:
 
 
 def _same_png(path: Path, new: bytes) -> bool:
-    """A PNG on disk carries the licence stamp tools/images.py adds, so compare pixels."""
+    """Compare pixels, not bytes.
+
+    A PNG on disk carries the licence stamp tools/images.py adds to it.
+    """
     try:
         old = Image.open(path)
-        return old.size == Image.open(io.BytesIO(new)).size and old.convert("RGBA").tobytes() == Image.open(io.BytesIO(new)).convert("RGBA").tobytes()
+        fresh = Image.open(io.BytesIO(new))
     except OSError:
         return False
+    if old.size != fresh.size:
+        return False
+    return old.convert("RGBA").tobytes() == fresh.convert("RGBA").tobytes()
 
 
 def changes(files: dict[Path, bytes]) -> list[str]:
@@ -220,8 +231,8 @@ def changes(files: dict[Path, bytes]) -> list[str]:
                 report.append(f"changed  {rel}")
         elif path.read_bytes() != content:
             report.append(f"changed  {rel}")
-    for path in sorted(_owned() - set(files)):
-        report.append(f"gone     {path.relative_to(REPO_ROOT).as_posix()}")
+    gone = sorted(_owned() - set(files))
+    report.extend(f"gone     {path.relative_to(REPO_ROOT).as_posix()}" for path in gone)
     return report
 
 
@@ -235,14 +246,25 @@ def pull(files: dict[Path, bytes]) -> None:
         path.write_bytes(content)
     # Stamp the new PNGs with the wirenook tier's licence, as every image
     # under static/images/ has to be.
-    subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "images.py"), "fix"], check=True)
+    images = str(REPO_ROOT / "tools" / "images.py")
+    subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true]
+        [sys.executable, images, "fix"],
+        check=True,
+    )
 
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
-    for name, text in (("pull", "copy the avatars in"), ("check", "say what a pull would change; write nothing")):
+    commands = (
+        ("pull", "copy the avatars in"),
+        ("check", "say what a pull would change; write nothing"),
+    )
+    for name, text in commands:
         sub = subparsers.add_parser(name, help=text)
         sub.add_argument(
             "--from",
@@ -255,12 +277,12 @@ def main() -> int:
 
     source = args.source.resolve()
     if not (source / "docs" / "features.json").exists():
-        _logger.error("%s is not a cass-avatar checkout (no docs/features.json)", source)
+        _logger.error("%s is not a cass-avatar checkout (no features.json)", source)
         return 2
     data, files = build(source)
     report = changes(files)
     for line in report:
-        print(line)
+        sys.stdout.write(line + "\n")
     if args.command == "check":
         if report:
             _logger.info("%d file(s) behind %s", len(report), source)
