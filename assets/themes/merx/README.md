@@ -31,7 +31,6 @@ Load this alone — not after wirenook — and put `merx-notice` on `<body>`:
       <dt>Docket</dt><dd>…</dd>
     </dl>
     <p class="merx-postscript">…</p>
-    <p class="merx-return">…<a href="…">…</a>…</p>
   </main>
 </body>
 ```
@@ -58,10 +57,6 @@ Every value in `01-tokens.css` is measured against the field: text 14.4:1,
 the muted tier 7.2:1, the agency line and the docket's labels 9.1:1. The
 hairline colour is the one thing here that does not clear anything, and
 nothing is ever set in it.
-
-The page's last line is the way back out of the fiction, and it is the one
-place where quiet must not turn into invisible: it is small and it is at the
-bottom, but it is set at the muted tier like everything else.
 
 ## Licence
 

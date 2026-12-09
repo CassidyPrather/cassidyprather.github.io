@@ -7,8 +7,7 @@
 
    layouts/_default/paracausal.html is the only caller, and it is a whole document
    rather than a block inside the site's shell: no header, no footer, no
-   backdrop layers. The one thing that does lead back out is the last line on
-   the page, and the note above it says why it is there. */
+   backdrop layers, and no way back out. */
 
 /* The canvas, not just the page. A body background paints the element; what
    fills the strip a browser shows past the end of the document, and what
@@ -170,34 +169,6 @@
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-
-/* The way back. A page that impersonates an agency and offers no exit is a
-   dead end for anyone who arrives at it cold — from a search result, or from
-   a link someone sent without the story attached — so this one says what it
-   is and where the reader is. Quiet, at the very bottom, and still 7.2:1
-   against the field: quiet is a matter of size and placement here, never of
-   contrast. */
-.merx-return {
-  margin: clamp(2rem, 6vw, 3.5rem) 0 0;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--merx-rule);
-  color: var(--merx-muted);
-  font-size: 0.78rem;
-}
-
-.merx-return a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-}
-
-.merx-return a:hover {
-  color: var(--merx-text);
-}
-
-.merx-return a:focus-visible {
-  outline: 2px solid var(--merx-text);
-  outline-offset: 3px;
 }
 
 @media (max-width: 34rem) {
