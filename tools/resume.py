@@ -94,7 +94,7 @@ def _serving(root: Path) -> Generator[str, None, None]:
     """
 
     class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, format: str, *args: object) -> None:  # ruff: ignore[builtin-argument-shadowing]
+        def log_message(self, format: str, *args: object) -> None:  # ruff: ignore[builtin-parameter-shadowing]
             pass
 
     handler = functools.partial(Quiet, directory=str(root))

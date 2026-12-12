@@ -500,7 +500,7 @@ def _serving(root: Path) -> Generator[str, None, None]:
 
         def log_message(
             self,
-            format: str,  # ruff: ignore[builtin-argument-shadowing]
+            format: str,  # ruff: ignore[builtin-parameter-shadowing]
             *args: object,
         ) -> None:
             """Swallow the access log.
