@@ -49,7 +49,7 @@
 
 	## Games
 
-	- [Games]({{ $games }}): Cassidy's games, playable in the browser behind one menu.
+	- [Games]({{ "games/" | absURL }}): Cassidy's games, playable in the browser.
 	- [Source](https://github.com/CassidyPrather/game-prototypes): the repository those games are built and deployed from.
 
 	## Style

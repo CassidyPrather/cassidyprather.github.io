@@ -204,7 +204,7 @@
 					<h3>Games</h3>
 					<ul>
 						<li>
-							<a href="{{ site.Params.games.url }}">Play them</a>
+							<a href="{{ "games/" | relURL }}">Play them</a>
 							<span class="highlight-date">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "reflection" "reflections" }}</span>
 						</li>
 					</ul>

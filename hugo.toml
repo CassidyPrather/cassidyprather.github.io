@@ -180,10 +180,12 @@ enableGitInfo = true
     # Where the games are played. Nothing in this repo serves that path: it
     # belongs to the CassidyPrather/game-prototypes repo, whose own Pages
     # deploy lands it on this domain, so this is a link out of the site that
-    # happens to share a hostname. The home page's link rail, the cohost
-    # sidebar, and a reflection post and the reflections page all read it
-    # here, and use it as written rather than through relURL: the path is the
-    # other repo's, so it has no reason to move with this site's baseURL.
+    # happens to share a hostname. It is only ever linked with a `?game=` on
+    # it, straight into one game: by /games/ (layouts/shortcodes/game.html), a
+    # reflection post and the dry home page. Bare, it is the old carousel,
+    # which answers a direct link and is linked from nowhere. All of them use
+    # it as written rather than through relURL: the path is the other repo's,
+    # so it has no reason to move with this site's baseURL.
     #
     # If that repo is ever renamed to `games`, this line changes with it, and
     # the old path needs a redirect stub left behind in this repo

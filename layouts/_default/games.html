@@ -1,0 +1,16 @@
+{{/* /games/: every game as a screenshot, a title and a line about it, each a
+     link straight into that game. The list is content/games.md, and each
+     entry is layouts/shortcodes/game.html. The games themselves are the
+     game-prototypes repo's deploy; hugo.toml has the note on its path. */}}
+{{ define "main" }}
+<main class="games-main">
+	<section class="index-window">
+		<div class="window-topline">
+			<h2>{{ .Title }}</h2>
+			<a class="status-light" href="{{ site.Home.RelPermalink }}"><-- Index</a>
+				</div>
+
+				{{ .Content }}
+			</section>
+		</main>
+{{ end }}

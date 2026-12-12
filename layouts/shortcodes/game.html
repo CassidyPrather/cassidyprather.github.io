@@ -1,0 +1,18 @@
+{{- /* One game on /games/: its screenshot and title, which are one link into
+    the game, and a caption, which is outside it because a caption can hold
+    a link of its own. The screenshot is the committed file rather than a
+    resized one: these are small palettes, and a resampled copy is bigger.
+
+    Params: the game's slug, then its title. The caption is the inner text,
+    as inline Markdown. */ -}}
+{{- $slug := .Get 0 -}}
+{{- $shot := printf "images/wirenook/blog/reflections/%s.png" $slug -}}
+{{- if not (fileExists (path.Join "static" $shot)) }}{{ errorf "game %q has no screenshot at static/%s: %s" $slug $shot .Position }}{{ end -}}
+<li class="game-card">
+	<a class="game-link" href="{{ site.Params.games.url }}?game={{ $slug }}">
+		<img src="{{ $shot | relURL }}" width="800" height="600" alt="" loading="lazy">
+		<h3>{{ .Get 1 }}</h3>
+	</a>
+	<p>{{ .Inner | .Page.RenderString }}</p>
+</li>
+{{- /**/ -}}

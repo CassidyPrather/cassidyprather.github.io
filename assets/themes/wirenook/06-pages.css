@@ -170,6 +170,59 @@
   margin-bottom: 0;
 }
 
+/* /games/: as many columns as fit, every screenshot in the games' own 4:3. */
+.games-main {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.game-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.game-card {
+  border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.game-link {
+  display: block;
+  text-decoration: none;
+}
+
+/* The night behind the screenshot is the games' own, as in .post-game. */
+.game-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--line);
+  background: #0b0c25;
+}
+
+.game-card h3 {
+  margin: 0;
+  padding: 0.8rem 0.9rem 0;
+  font-size: 1.15rem;
+}
+
+.game-link:hover h3 {
+  text-decoration: underline;
+}
+
+.game-card p {
+  margin: 0;
+  padding: 0.35rem 0.9rem 0.9rem;
+  line-height: 1.45;
+  font-family: Atkinson-Regular, arial, sans-serif;
+}
+
 .guestbook-intro {
   max-width: 60ch;
   margin: 0 auto 1.2rem;
