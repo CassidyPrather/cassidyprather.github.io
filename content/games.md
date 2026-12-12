@@ -16,7 +16,7 @@ layout: "games"
 
 <ul class="game-grid">
 <!--# delisted
-{{< game "leitmotif" "Leitmotif" >}}What if there was a rythem game that wasn't just the beat?{{< /game >}}
+{{< game "leitmotif" "Leitmotif" >}}What if there was a rhythm game that wasn't just the beat?{{< /game >}}
 -->
 {{< game "sand-nomad" "Sand Nomad" >}}Why do bartering mechanics suck?{{< /game >}}
 {{< game "space-trucking" "Space Trucking" >}}Classic POC for [Cor's](https://cor.gg/) dream game{{< /game >}}
