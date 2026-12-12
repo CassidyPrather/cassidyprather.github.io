@@ -1,22 +1,17 @@
-/* Named areas rather than auto-placement, because the archive is a short
-   list under the socials and the badges are a tall block beside both: placed
-   in source order, the archive took the badges' column and pushed them into a
-   row of their own. The source order is the reading order on a phone, where
-   09-responsive.css restacks these areas into one column. */
+/* Named areas, which the dry page rearranges (.is-dry below) and
+   09-responsive.css restacks into one column on a phone. */
 .content-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
     "intro intro"
-    "socials badges"
-    "archive badges";
+    "socials badges";
   gap: 0.8rem;
 }
 
 .intro-panel,
 .link-card,
-.socials-panel,
-.archive-panel {
+.socials-panel {
   border: 1px solid color-mix(in srgb, var(--paper) 72%, transparent);
   background: var(--panel);
 }
@@ -24,33 +19,6 @@
 .socials-panel {
   grid-area: socials;
   padding: clamp(1rem, 2vw, 1.4rem);
-}
-
-/* Same panel as the socials above it, holding the same kind of list as the
-   blog's highlights rail (.blog-highlights in 07-blog.css): a heading and
-   some links, nothing else. */
-.archive-panel {
-  grid-area: archive;
-  padding: clamp(1rem, 2vw, 1.4rem);
-}
-
-.archive-panel h3 {
-  margin-bottom: 0.6rem;
-  font-size: 1.05rem;
-}
-
-.archive-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-  font-family: Atkinson-Regular, arial, sans-serif;
-  line-height: 1.4;
-  /* A title is a handful of words in a column that can run under 200px wide
-     at a large default font; let one long word break rather than set the
-     panel's min-content width. */
-  overflow-wrap: anywhere;
 }
 
 .socials-list {
@@ -540,6 +508,8 @@
 }
 
 .site-footer {
+  /* What the Archive menu is placed against. */
+  position: relative;
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   padding: 0.75rem 0;
   text-align: center;
@@ -556,10 +526,77 @@
   --link-active: var(--footer-active);
 }
 
+.footer-row {
+  margin-bottom: 1em;
+}
+
 .site-footer a,
+.footer-menu summary,
 .scheme-switch {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+/* The Archive menu (layouts/partials/archive-menu.html): one more link in the
+   row, which opens a panel upwards, there being no page below the footer to
+   open it over. The panel is centred on the footer rather than on its own
+   label, so that on a phone, where the row wraps and the label can be at
+   either edge, it is never pushed off the screen. */
+.footer-menu {
+  display: inline-block;
+}
+
+.footer-menu summary {
+  list-style: none;
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+
+.footer-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-menu summary::after {
+  content: "\25B4";
+  display: inline-block;
+  margin-left: 0.25em;
+}
+
+.footer-menu[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.footer-menu summary:hover {
+  color: var(--link-hover);
+}
+
+.footer-menu summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.footer-menu ul {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% - 0.35rem);
+  left: 0;
+  right: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.8rem 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  box-shadow: 0 0.35rem 0.85rem var(--shadow);
+  color: var(--ink);
+  font-family: Atkinson-Regular, arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 /* The day/night switch (layouts/partials/site-footer.html): a button, since

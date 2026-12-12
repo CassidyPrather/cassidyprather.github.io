@@ -144,13 +144,11 @@
     grid-template-columns: 1fr;
   }
 
-  /* One column, in source order: the archive is this site's own pages, so it
-     comes before the badges, which lead off it. */
+  /* One column, in source order. */
   .content-grid {
     grid-template-areas:
       "intro"
       "socials"
-      "archive"
       "badges";
   }
 

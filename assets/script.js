@@ -53,6 +53,20 @@ document
   });
 }
 
+// The footer's Archive menu opens and closes by itself, being a <details>.
+// This closes it the other ways a menu closes: Escape, or a press elsewhere.
+document.querySelectorAll("[data-footer-menu]").forEach((menu) => {
+  addEventListener("pointerdown", (event) => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    const focused = menu.contains(document.activeElement);
+    menu.open = false;
+    if (focused) menu.querySelector("summary").focus();
+  });
+});
+
 const spinner = document.querySelector("[data-spinner]");
 const spinButton = document.querySelector("[data-spin-button]");
 

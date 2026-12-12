@@ -301,7 +301,11 @@ PROBE_JS = """
     // A box escaping its parent's padding box. Out-of-flow and transformed
     // boxes are placed by hand, so their position is not a layout failure;
     // a parent that is not overflow-x:visible has said it handles this.
-    const parent = el.parentElement;
+    // A display:contents parent has no box to escape, so look past it.
+    let parent = el.parentElement;
+    while (parent && getComputedStyle(parent).display === 'contents') {
+      parent = parent.parentElement;
+    }
     const placed = style.position === 'absolute' || style.position === 'fixed';
     const moved = style.transform !== 'none';
     if (parent && parent !== document.documentElement && !placed && !moved) {

@@ -13,7 +13,7 @@ longer has, and closing the gap would rename a file for nothing.
 | `02-base.css` | element defaults: `html`, `body`, links, focus rings |
 | `03-backdrop.css` | `.page-shell` and the fixed decorative layers behind it |
 | `04-shell.css` | banner, layout grid, link rail, the index-window frame |
-| `05-widgets.css` | panels, socials, badges, the archive list, webring, death clock, footer |
+| `05-widgets.css` | panels, socials, badges, webring, death clock, footer and its menu |
 | `06-pages.css` | licenses list, section intros, games grid, guestbook |
 | `07-blog.css` | blog feed, post bodies, Markdown prose, code blocks |
 | `09-responsive.css` | the breakpoints and `prefers-reduced-motion` |
