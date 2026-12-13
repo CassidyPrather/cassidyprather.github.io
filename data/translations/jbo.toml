@@ -1,0 +1,74 @@
+# The site in lojban: the one place its translations are kept. Nothing on the site reads this yet.
+# The VRChat world does (wirenook-world, scripts/site-pages.py): when its translation main is cut
+# off, everything there falls back to lojban.
+#
+# DRAFT, all of it. Claude wrote these on 2026-12-12 and nobody who speaks lojban has read them.
+# When somebody has, take "draft" out, or move what they passed above the line that is left.
+#
+# What has no entry is quoted whole, as lojban quotes a name that is not lojban:
+#   la'o gy. Elden Ring .gy     ("the thing named, in English: Elden Ring")
+draft = true
+
+# A page's path, as it would be if the site had been written in lojban.
+[paths]
+"/" = "/"
+"/adam-carpenter/" = "/adam-mudzba/"
+"/arms-derby/" = "/xarci-jivna/"
+"/attendee-guide/" = "/vitke-gidva/"
+"/avatars/" = "/xadni/"
+"/blog/" = "/karni/"
+"/blog/board-games/" = "/karni/tanbo-selkei/"
+"/blog/feed.xml" = "/karni/cidja.xml"
+"/blog/index.json" = "/karni/liste.json"
+"/blog/moloch/" = "/karni/molox/"
+"/blog/reviews/goodreads/" = "/karni/pajni/cukta/"
+"/blog/reviews/steam/" = "/karni/pajni/gapci/"
+"/blog/reviews/vndb/" = "/karni/pajni/viska-lisri/"
+"/cohost/" = "/kansa/"
+"/games/" = "/selkei/"
+"/guestbook/" = "/vitke-cukta/"
+"/lazuli-aether/" = "/lazulis-eter/"
+"/licenses/" = "/curmi/"
+"/llms.txt" = "/bangu-minji.txt"
+"/playlists/" = "/zgike-liste/"
+"/robots.txt" = "/zmiku.txt"
+"/sitemap.xml" = "/cartu.xml"
+"/style/" = "/tarmi/"
+"/vrchat/" = "/vrtavla/"
+"/vrchat/range/" = "/vrtavla/cecla/"
+"/vrchat/tests/" = "/vrtavla/cipra/"
+"/yard/" = "/purdi/"
+
+# A post's title, by the post's slug.
+[posts]
+"new-account" = "cnino jaspu"
+"new-outfit" = ".ui cnino taxfu"
+"those-close" = "le jibni"
+"reading-poetry" = "tcidu le pemci"
+"growing-old" = "co'a tolcitno"
+"surrounded-by-beauty" = "se sruri lo melbi"
+"again" = ".oi za'u re'u"
+"welcome-to-my-blog" = "fi'i le mi karni"
+"ai-learning" = "lo rutni menli .e lo nu cilre"
+"beauty" = "melbi"
+"moloch" = "la .molox."
+"flock" = "ma darlu fi la .flak."
+"small-hours" = "cmalu cacra"
+"kitchen-garden" = "jukpa purdi"
+"knife-goat" = "dakfu .i kanba"
+
+# Anything else that is said somewhere, by what it says in English.
+[words]
+"AI ELECTED GOVERNOR" = "le rutni menli cu co'a turni"
+"Carpenter takes Texas with 51.1% on record turnout, Greenfield calls fraud" = "la .karpentr. cu jinga la .teksas. sepi'o 51.1 ce'i .i la .grinfild. cu cusku lu tcica li'u"
+"Election report" = "notci lo nu cuxna"
+"LET THERE BE LIGHT" = "ko gusni"
+"Lazuli Calliope (Aether)" = "la .lazulis.kali,opis. to la .eter. toi"
+"Licenses" = "curmi"
+"Notice of seizure" = "notci lo nu jgari"
+"Silence..." = "smaji ..."
+"The Independent Tribunal" = "le zifre pajni"
+"This domain name has been seized" = "le turni cu jgari le ti cmene"
+"Weighted random blood type generator :)" = ".ui cunso ciblu klesi cupra"
+"Утопия: Arms Derby" = "la .utopiias. le xarci jivna"
+"Утопия: Omninet Elegy" = "la .utopiias. le badri pemci be la .omninet."
