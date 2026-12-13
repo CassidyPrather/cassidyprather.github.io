@@ -1,6 +1,7 @@
 ---
 title: "Cards Against Humanity"
 date: 2018-10-01T00:29:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

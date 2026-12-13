@@ -1,6 +1,7 @@
 ---
 title: "Munchkin"
 date: 2018-10-01T00:58:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

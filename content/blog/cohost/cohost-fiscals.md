@@ -1,6 +1,7 @@
 ---
 title: "cohost fiscals"
 date: 2024-04-08T15:30:53-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 5482479

@@ -1,6 +1,7 @@
 ---
 title: "Thinking Scientifically about Using Technology"
 date: 2026-07-28T16:00:00-07:00
+author: "cassidy"
 highlight: true
 dry: true
 ---

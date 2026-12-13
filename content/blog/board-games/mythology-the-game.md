@@ -1,6 +1,7 @@
 ---
 title: "Mythology: The Game"
 date: 2018-10-01T00:45:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

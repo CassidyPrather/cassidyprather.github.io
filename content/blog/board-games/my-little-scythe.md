@@ -1,6 +1,7 @@
 ---
 title: "My Little Scythe"
 date: 2018-10-01T00:43:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "King of Tokyo"
 date: 2018-10-01T00:15:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

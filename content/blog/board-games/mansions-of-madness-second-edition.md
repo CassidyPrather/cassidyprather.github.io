@@ -1,6 +1,7 @@
 ---
 title: "Mansions of Madness: Second Edition"
 date: 2018-10-01T01:13:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Beauty"
 date: 2026-08-24T16:00:00-07:00
+author: "cassidy"
 ---
 
 We have got to stop wasting our precious few moments in life 

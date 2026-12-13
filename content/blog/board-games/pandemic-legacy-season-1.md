@@ -1,6 +1,7 @@
 ---
 title: "Pandemic Legacy: Season 1"
 date: 2018-10-01T00:54:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

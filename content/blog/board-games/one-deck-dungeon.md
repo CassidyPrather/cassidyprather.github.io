@@ -1,6 +1,7 @@
 ---
 title: "One Deck Dungeon"
 date: 2018-10-01T00:09:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

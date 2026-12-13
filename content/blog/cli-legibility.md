@@ -1,6 +1,7 @@
 ---
 title: "CLI Legibility"
 date: 2026-08-09T16:00:00-07:00
+author: "cassidy"
 highlight: true
 dry: true
 ---

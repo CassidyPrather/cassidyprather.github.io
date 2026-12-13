@@ -1,6 +1,7 @@
 ---
 title: "Mystic Vale"
 date: 2019-04-01T00:12:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

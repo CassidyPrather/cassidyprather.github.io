@@ -1,6 +1,7 @@
 ---
 title: "Cockroach Poker"
 date: 2019-04-01T00:07:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

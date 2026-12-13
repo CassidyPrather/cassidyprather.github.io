@@ -1,6 +1,7 @@
 ---
 title: "7 Wonders"
 date: 2018-10-01T00:50:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

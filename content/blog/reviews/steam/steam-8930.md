@@ -3,6 +3,7 @@
 # https://steamcommunity.com/profiles/76561198042226688/recommended/8930/ and pull it again; changes made here are overwritten.
 title: "Sid Meier's Civilization V"
 date: 2021-06-30T11:17:00-07:00
+author: "cassidy"
 slug: "sid-meiers-civilization-v"
 type: "review"
 theme: "steam"

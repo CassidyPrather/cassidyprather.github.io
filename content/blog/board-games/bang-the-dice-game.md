@@ -1,6 +1,7 @@
 ---
 title: "BANG! The Dice Game"
 date: 2018-10-01T00:55:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

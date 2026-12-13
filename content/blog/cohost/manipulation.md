@@ -1,6 +1,7 @@
 ---
 title: "Manipulation"
 date: 2024-03-19T00:00:00-07:00
+author: "cassidy"
 type: cohost
 draft: true
 cohost:

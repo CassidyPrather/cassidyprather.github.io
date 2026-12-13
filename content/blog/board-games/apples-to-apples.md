@@ -1,6 +1,7 @@
 ---
 title: "Apples to Apples"
 date: 2018-10-01T01:07:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

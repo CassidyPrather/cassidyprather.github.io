@@ -1,6 +1,7 @@
 ---
 title: "🔪🐐"
 date: 2023-07-16T16:41:56-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 2078723

@@ -1,6 +1,7 @@
 ---
 title: "Rapid prototyping is cool"
 date: 2026-08-21T17:10:00-07:00
+author: "cassidy"
 ---
 
 I hit a really interesting design epiphany while working on

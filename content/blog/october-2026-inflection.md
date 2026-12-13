@@ -1,6 +1,7 @@
 ---
 title: "Exploring the October 2026 Inflection"
 date: 2026-10-31T12:00:00-07:00
+author: "cassidy"
 highlight: false
 ---
 

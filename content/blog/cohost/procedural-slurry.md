@@ -1,6 +1,7 @@
 ---
 title: "Procedural Slurry"
 date: 2023-08-04T15:14:00-07:00
+author: "cassidy"
 type: cohost
 draft: true
 cohost:

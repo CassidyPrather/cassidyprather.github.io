@@ -3,8 +3,8 @@
    "blog" however deep it sits, so this one file is the blank page for all of
    it and has to tell a reflection apart by the directory it is going into.
 
-   An ordinary post gets exactly what Hugo's built-in default would have given
-   it: a title made from the file name, the date, and draft. Reflections --
+   An ordinary post gets what Hugo's built-in default would have given it (a
+   title made from the file name, the date, and draft) and its author. Reflections --
    Cassidy looking back at one of the games in the game-prototypes repo -- get
    two more lines, and the README at the root of this repo has the convention
    behind them. The file is named for the game's slug, so `game` is read
@@ -16,6 +16,7 @@
 ---
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
+author: "cassidy"
 draft: true
 {{- if $reflection }}
 game: "{{ .File.ContentBaseName }}"

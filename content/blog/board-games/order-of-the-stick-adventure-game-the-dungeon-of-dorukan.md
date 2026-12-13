@@ -1,6 +1,7 @@
 ---
 title: "Order of the Stick Adventure Game: The Dungeon of Dorukan"
 date: 2018-10-01T00:59:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

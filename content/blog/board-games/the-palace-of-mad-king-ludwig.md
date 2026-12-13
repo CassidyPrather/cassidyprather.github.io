@@ -1,6 +1,7 @@
 ---
 title: "The Palace of Mad King Ludwig"
 date: 2018-10-01T00:35:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Pathologic is the Best Video Game Ever"
 date: 2024-04-08T17:11:46-07:00
+author: "cassidy"
 type: cohost
 tags: ["review"]
 cohost:

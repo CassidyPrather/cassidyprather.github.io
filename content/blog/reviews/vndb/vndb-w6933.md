@@ -3,6 +3,7 @@
 # https://vndb.org/w6933 and pull it again; changes made here are overwritten.
 title: "Kimi to Kanojo to Kanojo no Koi."
 date: 2023-06-24T00:00:00-07:00
+author: "cassidy"
 slug: "kimi-to-kanojo-to-kanojo-no-koi"
 type: "review"
 theme: "vndb"

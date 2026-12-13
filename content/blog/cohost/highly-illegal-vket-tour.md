@@ -2,6 +2,7 @@
 title: "Highly Illegal VKET Tour"
 description: "So it turns out that the VKET worlds weren't deleted! They were just made private, which means that if you *haaappen* to have a direct link, then..."
 date: 2023-07-31T10:51:53-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 2298250

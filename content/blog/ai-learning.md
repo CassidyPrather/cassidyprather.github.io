@@ -1,6 +1,7 @@
 ---
 title: "AI and Learning"
 date: 2026-08-09T18:30:00-07:00
+author: "cassidy"
 highlight: false
 ---
 

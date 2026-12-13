@@ -3,6 +3,7 @@
 # https://vndb.org/w3684 and pull it again; changes made here are overwritten.
 title: "SeaBed"
 date: 2022-02-09T00:00:00-08:00
+author: "cassidy"
 slug: "seabed"
 type: "review"
 theme: "vndb"

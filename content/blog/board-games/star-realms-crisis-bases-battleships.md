@@ -1,6 +1,7 @@
 ---
 title: "Star Realms: Crisis – Bases & Battleships"
 date: 2018-10-01T00:07:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

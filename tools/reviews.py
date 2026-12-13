@@ -748,6 +748,7 @@ def render(review: Review, slug: str, zone: ZoneInfo, account: dict[str, Any]) -
         f"# {review.url} and pull it again; changes made here are overwritten.",
         f"title: {_yaml(review.title)}",
         f"date: {local(review.date).isoformat()}",
+        'author: "cassidy"',
         f"slug: {_yaml(slug)}",
         'type: "review"',
         f"theme: {_yaml(review.site)}",

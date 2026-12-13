@@ -1,6 +1,7 @@
 ---
 title: "Descent: Journeys in the Dark (Second Edition)"
 date: 2018-10-01T00:42:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

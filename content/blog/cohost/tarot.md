@@ -1,6 +1,7 @@
 ---
 title: "Tarot"
 date: 2023-07-08T14:52:39-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 1954180

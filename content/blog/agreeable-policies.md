@@ -1,6 +1,7 @@
 ---
 title: "Cassidy's List of Agreeable Policies"
 date: 2026-08-16T16:30:00-07:00
+author: "cassidy"
 highlight: false
 ---
 

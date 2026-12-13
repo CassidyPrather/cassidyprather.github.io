@@ -1,6 +1,7 @@
 ---
 title: "How I Like to Buy Commissions"
 date: 2024-08-07T16:43:12-07:00
+author: "cassidy"
 type: cohost
 highlight: true
 cohost:

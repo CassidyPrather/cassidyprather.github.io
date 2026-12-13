@@ -1,6 +1,7 @@
 ---
 title: "Agency vs. Replayability"
 date: 2026-08-16T15:45:00-07:00
+author: "cassidy"
 ---
 
 Some well-made games (e.g. [Stardew Valley](https://www.stardewvalley.net/))

@@ -1,6 +1,8 @@
 ---
 title: "AI Usage in VRChat"
 date: 2026-10-06T16:40:00-07:00
+author: "cassidy"
+labels: ["angst"]
 highlight: false
 theme: "wirenook-vrchat"
 ---

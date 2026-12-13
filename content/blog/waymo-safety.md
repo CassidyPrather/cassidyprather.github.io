@@ -1,6 +1,7 @@
 ---
 title: "Quoting IIHS on Waymo"
 date: 2026-08-20T17:23:10-07:00
+author: "cassidy"
 description: "Waymo L4 vehicles in driverless operation had police-reportable crash involvement rates 68% lower than human drivers in the same areas and years."
 ---
 

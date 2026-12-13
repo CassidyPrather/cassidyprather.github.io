@@ -1,6 +1,7 @@
 ---
 title: "Yahtzee"
 date: 2018-10-01T01:05:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

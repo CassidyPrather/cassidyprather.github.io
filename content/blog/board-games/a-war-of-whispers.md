@@ -1,6 +1,7 @@
 ---
 title: "A War of Whispers"
 date: 2019-04-01T00:29:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

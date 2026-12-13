@@ -1,6 +1,7 @@
 ---
 title: "YouTube Content Churn"
 date: 2024-01-07T15:14:51-08:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 4110507

@@ -1,6 +1,7 @@
 ---
 title: "A People-Oriented Bulletin Board"
 date: 2023-07-07T15:36:59-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 1937500

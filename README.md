@@ -59,6 +59,12 @@ browser remembers.
 HUGO_PARAMS_MODE=dry hugo server   # preview dry without touching hugo.toml
 ```
 
+### Authors and labels
+
+Every post says who wrote it (`author: "cassidy"`). Nothing on the site shows
+that yet. `labels: ["angst"]` marks a post whose mood does not suit every room:
+the site shows it as always, and the wirenook.net VRChat world leaves it out.
+
 ### Resume
 
 `content/resume/index.md`, plain Markdown, becomes `/resume/` and a PDF.

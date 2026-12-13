@@ -1,6 +1,7 @@
 ---
 title: "Those Close"
 date: 2023-07-08T16:10:15-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 1955358

@@ -1,6 +1,7 @@
 ---
 title: "Moloch"
 date: 2026-08-19T17:00:00-07:00
+author: "cassidy"
 description: "A dispatch from the Independent Tribunal, November 4th, 2026, in which Texas elects a distributed AI system by proxy."
 highlight: true
 theme: "fake-news"

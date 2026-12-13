@@ -1,6 +1,7 @@
 ---
 title: "Castles of Mad King Ludwig"
 date: 2018-10-01T00:34:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

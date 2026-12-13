@@ -1,6 +1,7 @@
 ---
 title: "One Night Ultimate Werewolf"
 date: 2019-04-01T00:16:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

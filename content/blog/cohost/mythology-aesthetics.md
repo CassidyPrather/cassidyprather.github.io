@@ -1,6 +1,7 @@
 ---
 title: "Mythology Aesthetics"
 date: 2024-07-18T22:26:48-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 6943021

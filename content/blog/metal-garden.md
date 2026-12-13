@@ -1,6 +1,7 @@
 ---
 title: "Metal Garden"
 date: 2026-08-16T13:00:00-07:00
+author: "cassidy"
 highlight: false
 tags: ["review"]
 ---

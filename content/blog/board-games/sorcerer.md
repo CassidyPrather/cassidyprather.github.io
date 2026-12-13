@@ -1,6 +1,7 @@
 ---
 title: "Sorcerer"
 date: 2019-04-01T00:26:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

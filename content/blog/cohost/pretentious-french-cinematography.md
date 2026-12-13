@@ -1,6 +1,7 @@
 ---
 title: "Pretentious French Cinematography"
 date: 2024-04-29T00:00:00-07:00
+author: "cassidy"
 type: cohost
 draft: true
 tags: ["review"]

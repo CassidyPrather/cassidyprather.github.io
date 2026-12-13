@@ -1,6 +1,7 @@
 ---
 title: Who's Arguing for Flock?
 date: 2026-09-03T19:00:00-07:00
+author: "cassidy"
 ---
 
 > While Flock is a tool that can be audited, there is nothing to stop a corrupt officer simply following a car when they don’t like the look of its driver, or writing down plates of vehicles spotted outside an ex-girlfriend’s house – they would just be harder to catch.

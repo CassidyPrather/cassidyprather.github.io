@@ -2,6 +2,7 @@
 title: "New Outfit!"
 description: "Yeah, I'm a vampyre... Can I bite you~?"
 date: 2023-07-09T12:08:56-07:00
+author: "cassidy"
 type: cohost
 cohost:
   id: 1967012

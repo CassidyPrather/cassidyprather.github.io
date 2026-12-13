@@ -1,6 +1,7 @@
 ---
 title: "Coal Baron"
 date: 2019-04-01T00:06:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

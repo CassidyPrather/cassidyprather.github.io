@@ -1,6 +1,7 @@
 ---
 title: "Clank! In! Space!: A Deck-Building Adventure"
 date: 2018-10-01T00:57:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 

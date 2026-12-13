@@ -1,6 +1,7 @@
 ---
 title: "Welcome to my blog!"
 date: 2026-07-21T16:00:00-07:00
+author: "cassidy"
 highlight: false
 ---
 

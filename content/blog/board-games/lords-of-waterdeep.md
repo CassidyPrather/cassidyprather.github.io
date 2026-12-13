@@ -1,6 +1,7 @@
 ---
 title: "Lords of Waterdeep"
 date: 2018-10-01T00:31:00-07:00
+author: "cassidy"
 tags: ["review"]
 ---
 
