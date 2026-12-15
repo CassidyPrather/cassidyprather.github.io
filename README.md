@@ -47,29 +47,17 @@ python tools/playlists.py check   # what a deploy would change; write nothing
 
 ### Wet and dry
 
-The site has two faces. **Wet** is everything. **Dry** is a portfolio: the home
-page and the blog cut down to a resume, a few posts kept with `dry: true` in
-their front matter (or, for a mirrored review, listed under `dry` in
-`data/reviews.toml`), email and phone, and one game. Every other page still
-builds and answers a direct link. `mode` under `[params]` in `hugo.toml` picks
-what a stranger sees; `?wet` or `?dry` on any URL switches a browser, and the
-browser remembers.
+`dry: true` (or `dry` in `data/reviews.toml`), email and phone, and one game.
+`mode` under `[params]` in `hugo.toml` picks mode.
+`?wet` or `?dry` on any URL switches browser.
 
 ```sh
 HUGO_PARAMS_MODE=dry hugo server   # preview dry without touching hugo.toml
 ```
 
-### Authors and labels
-
-Every post says who wrote it (`author: "cassidy"`). Nothing on the site shows
-that yet. `labels: ["angst"]` marks a post whose mood does not suit every room:
-the site shows it as always, and the wirenook.net VRChat world leaves it out.
+`labels: ["angst"]` is a sort of middle ground.
 
 ### Resume
-
-`content/resume/index.md`, plain Markdown, becomes `/resume/` and a PDF.
-[`docs/resume.md`](./docs/resume.md) has the conventions and the research
-behind the layout.
 
 ```sh
 pip install playwright pypdf && playwright install chromium
@@ -78,16 +66,14 @@ python tools/resume.py build   # print the PDF, then prove it reads back
 
 ### Avatars
 
-`/avatars/` is the avatar hall of the wirenook.net VRChat world. Its data,
-pictures, icons and the presence diagram are copied out of a
-[cass-avatar](https://github.com/CassidyPrather/cass-avatar) checkout and
-committed, so the site builds without one. Run it again whenever the avatars
-change, and read the diff:
+Began with: [cass-avatar](https://github.com/CassidyPrather/cass-avatar)
 
 ```sh
 python tools/avatars.py pull     # from ../cass-avatar, or --from PATH
 python tools/avatars.py check    # say what a pull would change; write nothing
 ```
+
+---
 
 See also (closely related): [`CassidyPrather/game-prototypes`](https://github.com/CassidyPrather/game-prototypes)
 
