@@ -246,7 +246,7 @@ ALLOWED: tuple[tuple[str, str], ...] = (
     # The home page's 88x31 wall is a marquee like the ticker above, and its
     # own classes keep this from excusing any other link or image.
     (
-        "*/ viewport *.button-*",
+        "* viewport *.button-*",
         "the 88x31 marquee, two rows side by side, inside .button-marquee's clip",
     ),
     # Keep this last: `*` spans the whole key, so it would otherwise swallow the
