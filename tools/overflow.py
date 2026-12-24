@@ -243,6 +243,12 @@ ALLOWED: tuple[tuple[str, str], ...] = (
         "*/screensaver viewport i",
         "a ticker separator, inside the marquee .ticker clips",
     ),
+    # The home page's 88x31 wall is a marquee like the ticker above, and its
+    # own classes keep this from excusing any other link or image.
+    (
+        "*/ viewport *.button-*",
+        "the 88x31 marquee, two rows side by side, inside .button-marquee's clip",
+    ),
     # Keep this last: `*` spans the whole key, so it would otherwise swallow the
     # entry above -- and any future index-window finding on any other page.
     (

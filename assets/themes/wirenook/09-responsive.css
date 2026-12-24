@@ -148,8 +148,7 @@
   .content-grid {
     grid-template-areas:
       "intro"
-      "socials"
-      "badges";
+      "socials";
   }
 
   /* Dry mode: what an application is after first, and the poem last. */
@@ -183,5 +182,21 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* The marquee stands still as a wall: one copy, wrapped. */
+  .button-track {
+    width: auto;
+    animation: none;
+  }
+
+  .button-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .button-row[aria-hidden] {
+    display: none;
   }
 }

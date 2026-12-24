@@ -5,7 +5,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
     "intro intro"
-    "socials badges";
+    "socials socials";
   gap: 0.8rem;
 }
 
@@ -131,52 +131,61 @@
   overflow-wrap: anywhere;
 }
 
-.badge-card {
-  grid-area: badges;
-  align-content: start;
-  gap: 0.5rem;
-  padding: 0.6rem;
-  min-height: 0;
-  /* inline-size containment stops the badge block from setting this card's
-     own width, so an oversized badge grid cannot inflate the card and push
-     its siblings around. */
-  container-type: inline-size;
+/* The 88x31 wall, along the bottom of the home page. Two identical rows side by
+   side, slid left by exactly one row and then started over. It holds still under
+   a pointer, and for a keyboard it turns into an ordinary scroller, so that the
+   focused button can be brought into view. */
+.button-marquee {
+  max-width: 92rem;
+  margin: clamp(1rem, 2vw, 2rem) auto 0;
+  overflow: hidden;
 }
 
-.badge-grid {
-  /* Badges are pixel art at their native 88x31 and look mushy at any other
-     size, so the column count changes rather than the badges. auto-fit reads
-     the space the card actually has: the card sits four nested layout
-     decisions below the viewport — wave gutter, the layout-grid's middle
-     track, the index window's padding, the content grid's two columns — and
-     it is between 255px and 575px wide across the whole sweep, which is room
-     for three to six badges nearly everywhere. A hard-coded two columns left
-     that space empty and wrapped the badges into twice the rows they needed. */
-  --badge-width: 88px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, var(--badge-width));
-  gap: 2px;
-  justify-content: center;
-  justify-items: center;
+.button-track {
+  display: flex;
+  width: max-content;
+  /* Per button, so that adding one does not speed up the rest. */
+  animation: button-scroll calc(var(--count) * 2.2s) linear infinite;
+}
+
+.button-marquee:hover .button-track {
+  animation-play-state: paused;
+}
+
+.button-marquee:has(:focus-visible) {
+  overflow-x: auto;
+}
+
+.button-marquee:has(:focus-visible) .button-track {
+  animation: none;
+}
+
+.button-row {
+  list-style: none;
+  margin: 0;
+  /* The gap after the last button is part of the row's width, or the loop would
+     jump by it. */
+  padding: 0 2px 0 0;
+  display: flex;
   align-items: center;
+  gap: 2px;
 }
 
-.badge-grid a {
+.button-row a {
   display: block;
   line-height: 0;
 }
 
-.badge-grid img {
+/* Pixel art, at its native size and no other. */
+.button-row img {
   display: block;
-  /* The AGPL badge is wider than one column; let it scale in the single
-     column layout instead of hanging off the card. */
-  max-width: 100%;
-  height: auto;
   image-rendering: pixelated;
 }
 
-.badge-grid .badge-wide {
-  grid-column: 1 / -1;
+@keyframes button-scroll {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .badge-note {

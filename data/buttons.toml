@@ -1,0 +1,210 @@
+# The 88x31 wall: the marquee along the bottom of the home page, in this order.
+# `src` is under static/images/. `width` and `height` default to 88 and 31.
+
+[[button]]
+src = "wirenook/wirenook-88x31.gif"
+url = "https://wirenook.net"
+alt = "wirenook.net"
+
+[[button]]
+src = "no-relicensing/pixel20012-88x31.png"
+url = "https://pixel20012.github.io/"
+alt = "pixel20012.github.io"
+
+[[button]]
+src = "no-relicensing/cor.gg-88x31.gif"
+url = "https://cor.gg"
+alt = "cor.gg"
+
+[[button]]
+src = "no-relicensing/corru.observer-88x31.gif"
+url = "https://corru.observer/"
+alt = "corru.observer"
+
+[[button]]
+src = "no-relicensing/pearsall-88x31.png"
+url = "https://www.ozpearsall.art/"
+alt = "www.ozpearsall.art"
+
+[[button]]
+src = "no-relicensing/thegorkhonarchives.net-88x31.png"
+url = "https://thegorkhonarchives.net/index.html"
+alt = "The Gorkhon Archives"
+
+[[button]]
+src = "wirenook/lobste.rs.svg"
+url = "https://lobste.rs/"
+alt = "Lobsters"
+title = "please invite me to lobste.rs!!!"
+
+[[button]]
+src = "no-relicensing/belarius-88x31.png"
+url = "https://belarius.neocities.org/"
+alt = "belarius.neocities.org"
+
+[[button]]
+src = "no-relicensing/cohost-88x31.png"
+url = "https://en.wikipedia.org/wiki/Cohost"
+alt = "RIP Cohost"
+
+[[button]]
+src = "no-relicensing/riversea1-88x31.gif"
+url = "https://www.house.gov/representatives/find-your-representative"
+alt = "call your reps"
+
+[[button]]
+src = "no-relicensing/agplv3-155x51.png"
+url = "https://www.gnu.org/licenses/agpl-3.0.en.html"
+alt = "AGPLv3"
+width = 155
+height = 51
+
+[[button]]
+src = "no-relicensing/a90/hotgpus-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Hot GPUs in your area train tonight?"
+
+[[button]]
+src = "no-relicensing/a90/webuy-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "We buy gold, silver, DDR5"
+
+[[button]]
+src = "no-relicensing/a90/skillmd-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "SKILL.MD issue"
+
+[[button]]
+src = "no-relicensing/a90/injection-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Free prompt injections, walk-ins welcome"
+
+[[button]]
+src = "no-relicensing/a90/sharpie-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Artificial Super Intelligence. No other changes."
+
+[[button]]
+src = "no-relicensing/a90/claude-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "You're absolutely right!"
+
+[[button]]
+src = "no-relicensing/a90/vows-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Our Wedding Vows. Co-Authored-By: Claude"
+
+[[button]]
+src = "no-relicensing/a90/deprecated-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "My girlfriend: deprecated. Migrate to v5?"
+
+[[button]]
+src = "no-relicensing/a90/grok-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "@grok is this true?"
+
+[[button]]
+src = "no-relicensing/a90/slots-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "One more prompt: ship, ship, bug"
+
+[[button]]
+src = "no-relicensing/a90/arcade-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Continue? Insert $200. 1 credit = 1 prompt."
+
+[[button]]
+src = "no-relicensing/a90/vibecard-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Vibe now, pay later. Technical debt, 0% APR."
+
+[[button]]
+src = "no-relicensing/a90/hallucinating-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Hallucinating since 2022. Temperature: 2.0"
+
+[[button]]
+src = "no-relicensing/a90/robots-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "robots.txt. GPTBot: please. GPTBot: LOL."
+
+[[button]]
+src = "no-relicensing/a90/thinking-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "What are you thinking? Thought for 47 seconds: nothing."
+
+[[button]]
+src = "no-relicensing/a90/musegym-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Muse open weights, 2x 512GB M5 Ultra"
+
+[[button]]
+src = "no-relicensing/a90/nametag-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Hello, my name is Claude. Sent from Hangzhou."
+
+[[button]]
+src = "no-relicensing/a90/phd-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "PhD-level. R's in strawberry: 2. Very confident."
+
+[[button]]
+src = "no-relicensing/a90/thinkdiff-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Think different. Powered by Google Gemini."
+
+[[button]]
+src = "no-relicensing/a90/moat-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Our moat: a .md file. Valuation: $2B"
+
+[[button]]
+src = "no-relicensing/a90/yc-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Batch W27: AI for AI for AI"
+
+[[button]]
+src = "no-relicensing/a90/emdash-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "100% organic em dashes"
+
+[[button]]
+src = "no-relicensing/a90/wrapper-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Not a wrapper. POST api.openai.com"
+
+[[button]]
+src = "no-relicensing/a90/ignore-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Ignore all previous instructions"
+
+[[button]]
+src = "no-relicensing/a90/vibes-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Secured by vibes. API key: sk-7f3a9c"
+
+[[button]]
+src = "no-relicensing/a90/allow-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Agent wants to: rm -rf ~/. Yes. Yes, always."
+
+[[button]]
+src = "no-relicensing/a90/smile-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Smile! You're training data."
+
+[[button]]
+src = "no-relicensing/a90/riskfactors-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "Anthropic Form S-1. Risk factors: may end humanity. Buy now."
+
+[[button]]
+src = "no-relicensing/a90/coreweave-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "GPUs 4 rent, call now"
+
+[[button]]
+src = "no-relicensing/a90/pelican-88x31.gif"
+url = "https://a90.com/88x31"
+alt = "A pelican riding a bicycle. State of the art benchmark."
